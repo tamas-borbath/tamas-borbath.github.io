@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Core’s first flow-based yearly auction · Tamás Borbáth, PhD</title>
+<meta name="description" content="Core’s first flow-based yearly auction for 2027 sold the same capacity as before, split differently between borders, and priced most rights close to the futures market. Three cleared below it. An explainer with charts, data and sources.">
+<meta name="author" content="Tamás Borbáth, PhD">
+<link rel="canonical" href="https://tamas-borbath.eu/analysis/core-ltfba-2027/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tamás Borbáth, PhD">
+<meta property="og:title" content="Core’s first flow-based yearly auction sold the same capacity, more flexibly, and still a little cheap">
+<meta property="og:description" content="What changed when the Core TSOs sold all 38 border directions for 2027 against one grid model, how the prices compare with the futures market, and what ACER’s monitoring says.">
+<meta property="og:url" content="https://tamas-borbath.eu/analysis/core-ltfba-2027/">
+<meta property="og:image" content="https://tamas-borbath.eu/analysis/core-ltfba-2027/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Schematic map of the Core region’s yearly 2027 transmission rights, with the French borders carrying the largest and most expensive rights">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:author" content="https://www.linkedin.com/in/tamas-borbath/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2D6A4F">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23F4F0E5'/><rect x='5' y='12.5' width='22' height='7' fill='%232D6A4F'/></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Core’s first flow-based yearly auction sold the same capacity, more flexibly, and still a little cheap","datePublished":"2026-12-05","image":"https://tamas-borbath.eu/analysis/core-ltfba-2027/og.png","author":{"@type":"Person","name":"Tamás Borbáth","url":"https://tamas-borbath.eu/"},"mainEntityOfPage":"https://tamas-borbath.eu/analysis/core-ltfba-2027/"}</script>
+<script>(function(){var s=localStorage.getItem("theme"),d=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light")})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE Tamás Borbáth, PhD design system: a careful economist explaining to a smart non-specialist, plain first, deeper section by section
+   IDEA a working paper / research-site article: fern band, numbered sections, every chart framed with tab, finding title, unit subtitle, signature
+   PICTURE schematic Core network, two directed lanes per border: width = MW sold, fern depth = price
+   COLOUR parchment #F4F0E5 ground, ink #1A2326, fern #2D6A4F as the single story accent, context grey #BDBDB2, rust for negatives; dark #12191A with fern-300
+   TYPE Source Serif 4 600 for headlines and figures, IBM Plex Sans for text and chart labels, IBM Plex Mono for kickers and data
+   LAYOUT 1120px column; hero headline left with lead right, then map chart beside stacked key figures; phone stacks headline, map, figures */
+:root{--fern-900:#163B2C;--fern-700:#1F4E3A;--fern-600:#2D6A4F;--fern-300:#74B49B;--fern-200:#B8D8BE;--fern-100:#DCEBDF;
+--paper:#F4F0E5;--paper-raised:#FAF8F2;--paper-sunk:#ECE6D8;--rule:#DCD5C5;--rule-strong:#C6BEAC;--ink:#1A2326;--ink-2:#56615F;--ink-3:#7E8784;--context:#BDBDB2;
+--seq-2:#B8D8BE;--seq-3:#74B49B;--seq-4:#2F8378;--seq-5:#164A54;
+--accent:var(--fern-600);--accent-hover:var(--fern-700);--accent-soft:var(--fern-100);--text-accent:var(--fern-600);--on-accent:var(--paper);
+--positive:#2D6A4F;--negative:#B4532A;--link-hover:var(--fern-900);--focus:#2A6F9E;
+--font-display:"Source Serif 4",Georgia,"Times New Roman",serif;--font-text:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+--ease:cubic-bezier(.2,.7,.2,1);--dur:160ms;color-scheme:light}
+:root[data-theme=dark]{--paper:#12191A;--paper-raised:#1A2325;--paper-sunk:#0D1314;--rule:#2A3436;--rule-strong:#3A4648;--ink:#E8EEEC;--ink-2:#9EAAA8;--ink-3:#76817F;--context:#4A5557;--seq-2:#1F5C46;--seq-3:#2F8378;--seq-4:#74B49B;--seq-5:#DCEBDF;--accent:#74B49B;--accent-hover:#9CCDB6;--accent-soft:#1F3A2F;--text-accent:#74B49B;--on-accent:#12191A;--positive:#74B49B;--negative:#EC9468;--link-hover:#9CCDB6;--focus:#6FA6CF;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#12191A;--paper-raised:#1A2325;--paper-sunk:#0D1314;--rule:#2A3436;--rule-strong:#3A4648;--ink:#E8EEEC;--ink-2:#9EAAA8;--ink-3:#76817F;--context:#4A5557;--seq-2:#1F5C46;--seq-3:#2F8378;--seq-4:#74B49B;--seq-5:#DCEBDF;--accent:#74B49B;--accent-hover:#9CCDB6;--accent-soft:#1F3A2F;--text-accent:#74B49B;--on-accent:#12191A;--positive:#74B49B;--negative:#EC9468;--link-hover:#9CCDB6;--focus:#6FA6CF;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--fern-200);color:#1A2326}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05}
+h2{font-size:clamp(25px,3vw,30px);line-height:1.15;display:flex;gap:14px;align-items:baseline}
+h2 .n{color:var(--text-accent);font-variant-numeric:lining-nums}
+h3{font-size:18px;line-height:1.3}
+p{margin:0 0 14px;max-width:68ch;text-wrap:pretty}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--link-hover)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.band{height:8px;background:var(--fern-600)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;gap:8px 24px;align-items:center;overflow-x:auto;white-space:nowrap;padding-block:14px}
+.top .wrap>*{flex:none}
+.wm{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);margin-right:8px}
+.wm i{width:22px;height:7px;background:var(--accent);display:block}
+.wm b{font-family:var(--font-display);font-size:19px;font-weight:600}
+.top a.l{color:var(--ink-2);text-decoration:none;font-size:14.5px;font-weight:500;padding:4px 0}
+.top a.l:hover{color:var(--ink)}
+.kick{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--text-accent);margin-bottom:10px}
+.lead{font-size:19px;line-height:1.5;color:var(--ink-2)}
+.byl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--ink-2);margin-top:14px}.byl b{color:var(--ink)}
+section,header.hero{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--rule)}
+header.hero{border-top:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:40px}
+.first{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:start}
+.stats{display:grid;gap:22px}
+.stat{border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:4px}
+.stat:first-child{border-top:3px solid var(--accent)}
+.stat b{font-family:var(--font-display);font-weight:600;font-size:clamp(32px,3.6vw,40px);line-height:1;color:var(--text-accent);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.stat span{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.head{margin-bottom:20px}
+figure.cf{margin:0;display:flex;flex-direction:column;gap:4px}
+.tab{width:28px;height:4px;background:var(--accent);margin-bottom:8px}
+.ct{font-family:var(--font-display);font-weight:600;font-size:21px;line-height:1.2;text-wrap:balance}
+.cs{font-size:13px;color:var(--ink-2);margin:2px 0 10px}
+.sig{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--rule);padding-top:8px;margin-top:8px;font-size:11.5px;color:var(--ink-2)}
+.sig .me{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600;white-space:nowrap}
+.sig .me i{width:22px;height:7px;background:var(--accent);display:block}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:12px var(--font-text);fill:var(--ink-2)}
+svg text.lab{fill:var(--ink);font-weight:500}
+svg text.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg .nl{fill:var(--paper);font:600 12.5px var(--font-text)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12.5px;color:var(--ink-2);margin-top:6px;align-items:center}
+.ramp{display:inline-block;width:110px;height:8px;border-radius:2px;background:linear-gradient(90deg,var(--seq-2),var(--seq-4),var(--seq-5));vertical-align:middle;margin:0 6px}
+.tip{position:absolute;pointer-events:none;background:var(--paper-raised);color:var(--ink);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(26,35,38,.06),0 8px 28px rgba(26,35,38,.07);font-size:13px;line-height:1.45;padding:8px 10px;border-radius:4px;max-width:240px;opacity:0;transition:opacity var(--dur) var(--ease);z-index:3}
+.tip b{font-family:var(--font-display)}
+.mono,.num td{font-family:var(--font-mono);font-size:13px}
+.note{font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.aside{background:var(--accent-soft);border-radius:4px;padding:16px 20px;font-size:15px;line-height:1.55;margin-top:20px}
+.aside .kick{margin-bottom:6px}
+.aside p{margin:0}
+.basic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.basic svg{width:100%;height:auto;display:block}
+.basic .ax{stroke:var(--rule-strong);stroke-width:1.25}
+.basic .bx{fill:none;stroke:var(--ink-2);stroke-width:1.75;stroke-dasharray:6 4}
+.basic .dm{fill:color-mix(in oklab,var(--accent) 16%,transparent);stroke:var(--accent);stroke-width:3}
+.basic .pt{fill:var(--accent);stroke:var(--paper);stroke-width:2}
+.basic p{font-size:14px;line-height:1.45;color:var(--ink-2);margin:6px 0 0}.basic p b{color:var(--ink)}
+.lg{display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-size:12.5px;color:var(--ink-2)}
+.lg .o,.lg .d{display:inline-block;width:10px;height:10px;border-radius:50%}
+.lg .o{border:2px solid var(--context)}.lg .d{background:var(--accent)}
+.lg .sw{display:inline-block;width:18px;height:1.5px;background:var(--context)}
+.lg .sw.dash{background:repeating-linear-gradient(90deg,var(--ink-2) 0 5px,transparent 5px 8px)}
+.lg .sw.f{background:var(--accent);height:3px}
+.db{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.dr{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;height:25px;font-size:13px}
+.dr .lb{font-weight:500}
+.dr .v{text-align:right;font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+.trk{position:relative;height:100%}
+.trk i{position:absolute;top:50%;height:1.5px;background:var(--context);transform:translateY(-50%)}
+.trk .o,.trk .d{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%)}
+.trk .o{border:2px solid var(--context);background:var(--paper)}
+.trk .d{background:var(--accent);box-shadow:0 0 0 2px var(--paper)}
+.trk .z{position:absolute;top:0;bottom:0;width:1px;background:var(--ink-2)}
+.scale{position:relative;height:16px;font-size:11px;color:var(--ink-2);font-family:var(--font-mono)}
+.scale span{position:absolute}
+.fr{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;height:23px;font-size:13px}
+.fr .lb{font-weight:500}.fr .v{text-align:right;font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+.fr .t{position:relative;height:13px}
+.fr .t b{position:absolute;top:0;bottom:0}
+.fr .t .z{position:absolute;top:-5px;bottom:-5px;width:1px;background:var(--ink-2)}
+.eq{font:14.5px/1.95 var(--font-mono);background:var(--paper-sunk);border-radius:4px;padding:10px 16px;margin:0 0 16px;overflow-x:auto;white-space:nowrap}
+.eq .t{border-top:1px solid var(--rule-strong);margin-top:4px;padding-top:4px;color:var(--text-accent);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:20px}
+.cards.lim{grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr))}
+.card{background:var(--paper-raised);border:1px solid var(--rule);border-top:3px solid var(--rule);border-radius:4px;padding:18px 18px 6px;transition:border-color var(--dur) var(--ease)}
+.card:hover{border-top-color:var(--accent)}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.btn{font:600 13.5px var(--font-text);min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--rule-strong);background:transparent;color:var(--ink);cursor:pointer;transition:background var(--dur) var(--ease)}
+.btn:hover{background:var(--paper-sunk)}
+.btn[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+#stepTxt{min-height:7em;display:flow-root}
+#stepTxt h3{font-size:18px}
+#stepTxt p{font-size:15.5px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;font-family:var(--font-text)}
+th{font-weight:600;font-size:12.5px;color:var(--ink-2);vertical-align:bottom}
+th button{all:unset;cursor:pointer;min-height:28px}
+.par td{white-space:normal;font-family:var(--font-text);font-size:14px}
+.scroll{overflow-x:auto}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:32px}
+ul.src{padding-left:18px;font-size:14.5px;line-height:1.5;margin:8px 0 0}
+ul.src li{margin-bottom:10px}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:13px;color:var(--ink-2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+footer nav a{color:var(--ink-2);text-decoration:none}
+footer nav a:hover{color:var(--ink)}
+footer .dis{flex-basis:100%;max-width:none;margin:0;font-size:12.5px;line-height:1.5}
+.top .tt{margin-left:auto;font:600 13px/1.2 var(--font-text);padding:6px 11px;border-radius:4px;border:1px solid var(--rule-strong);background:transparent;color:var(--ink);cursor:pointer}
+.top .tt:hover{background:var(--paper-sunk)}
+.author{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end}
+.author h2{font-size:clamp(22px,2.6vw,26px);margin-bottom:10px}
+.author p{color:var(--ink-2);margin:0}
+.author .go{display:flex;flex-wrap:wrap;gap:8px}
+.author .go a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--rule-strong);font:600 13.5px var(--font-text);color:var(--ink);text-decoration:none;transition:background var(--dur) var(--ease)}
+.author .go a:hover{background:var(--paper-sunk)}
+.author .go a.pri{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.author .go a.pri:hover{background:var(--accent-hover)}
+@media(max-width:900px){.first,.two,.hgrid,.author{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.db{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.basic{gap:10px}.sig{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<div class="top"><div class="wrap">
+<a class="wm" href="../../" aria-label="Tamás Borbáth, PhD — home"><i></i><b>Tamás Borbáth</b></a>
+<a class="l" href="#basics">Basics</a><a class="l" href="#volumes">Volumes</a><a class="l" href="#prices">Prices</a><a class="l" href="#history">History</a><a class="l" href="#fairvalue">Fair value</a><a class="l" href="#method">Method</a><a class="l" href="#reading">Reading</a><a class="l" href="#data">Data</a>
+<button class="tt" id="theme-toggle" type="button">Dark</button>
+</div></div>
+
+<header class="hero" id="result"><div class="wrap">
+<div class="hgrid">
+<div><div class="kick">Analysis · Forward capacity · Core region</div>
+<h1>Core’s first flow-based yearly auction sold the same capacity, more flexibly, and still a little cheap</h1></div>
+<div><p class="lead">On 4 December, 123 companies bought rights that pay out in 2027 whenever power costs more on the far side of a border. For the first time, the Core TSOs sold all 38 border directions between the region’s twelve bidding zones together, using one model of how power actually flows through the grid.</p>
+<div class="byl"><b>Tamás Borbáth, PhD</b><span>5 December 2026</span><span>Provisional results until 8 December</span></div></div>
+</div>
+<div class="first">
+<figure class="cf">
+<div class="tab"></div>
+<div class="ct">The French borders carry the largest and most expensive rights</div>
+<div class="cs">Yearly 2027 rights sold per border direction; lane width = MW, shade = price in €/MWh</div>
+<div class="fig" id="map" role="img" aria-label="Schematic Core network with allocated yearly 2027 rights per border direction" style="min-height:440px"><svg id="mapS"></svg><div class="tip" id="mapTip"></div></div>
+<div class="key"><span>Price<span class="ramp"></span><span class="mono">€0 → €27</span></span><span>Arrow = direction. Schematic, not geography. DE = DE-LU.</span></div>
+<div class="sig"><span>Source: JAO provisional results, 04/12/2026</span><span class="me"><i></i>Tamás Borbáth, PhD</span></div>
+</figure>
+<div class="stats" id="stats"></div>
+</div>
+</div></header>
+
+<section id="basics"><div class="wrap two">
+<div>
+<div class="kick">Start here · Plain English</div>
+<h2 class="head"><span class="n">1</span><span>What was sold, and what changed</span></h2>
+<p><b>A transmission right is price insurance between two countries.</b> Whenever power is cheaper in France than in Germany, the holder of a FR→DE right receives the difference, in each 15-minute day-ahead period of 2027. Core rights are options: they pay when the gap runs your way and cost nothing more when it does not. Each border is sold in both directions, so whichever way the gap runs, there is a right that pays for it.</p>
+<p><b>Before, each border was sold on its own.</b> TSOs fixed one number per border and direction, the net transfer capacity (NTC), and each auction cleared separately.</p>
+<p><b>Now, all borders share one grid limit.</b> Power sent from France to Germany also loads lines in Belgium and the Netherlands. The flow-based method models this, so capacity on one border can be traded against capacity on another, and the auction picks the mix bidders value most.</p>
+</div>
+<figure class="cf">
+<div class="tab"></div>
+<div class="ct">Flow-based replaces fixed boxes with one shared shape</div>
+<div class="cs">Possible exchanges on two borders, MW (illustrative)</div>
+<div class="basic">
+<div><svg viewBox="0 0 200 200" aria-hidden="true"><line x1="10" y1="100" x2="190" y2="100" class="ax"/><line x1="100" y1="10" x2="100" y2="190" class="ax"/><rect x="45" y="58" width="110" height="84" class="bx"/><circle cx="155" cy="58" r="6" class="pt"/></svg><p><b>Before: a fixed box.</b> Each border has its own limit, whatever happens on the others.</p></div>
+<div><svg viewBox="0 0 200 200" aria-hidden="true"><line x1="10" y1="100" x2="190" y2="100" class="ax"/><line x1="100" y1="10" x2="100" y2="190" class="ax"/><polygon points="36,54 92,30 168,50 176,118 128,166 40,150" class="dm"/><rect x="45" y="58" width="110" height="84" class="bx"/><circle cx="172.7" cy="90" r="6" class="pt"/></svg><p><b>Now: one shared shape.</b> The auction still clears at a single point, but it can go past the old limit on one border by taking less on the other.</p></div>
+</div>
+<div class="sig"><span>Source: illustrative</span><span class="me"><i></i>Tamás Borbáth, PhD</span></div>
+</figure>
+</div></section>
+
+<section id="volumes"><div class="wrap">
+<div class="kick">Results · Volumes</div>
+<h2 class="head"><span class="n">2</span><span>The total stayed the same, the split between borders did not</span></h2>
+<p>TSOs tuned the grid limit so that the 2025 capacities still fit, using the ATC benchmark in ACER Decision 09/2026. The auction sold 1.1% less than that in total, but moved capacity between borders that share grid elements: AT→CZ +41%, HU→AT +28%, CZ→PL +27%; CZ→AT −42%, HR→HU −39%, PL→CZ −37%.</p>
+<figure class="cf" style="margin-top:20px">
+<div class="tab"></div>
+<div class="ct">Allocations stay close to the benchmark, with a few large swaps</div>
+<div class="cs">Yearly rights per direction, MW, sorted by change against the benchmark</div>
+<p style="margin:0 0 6px"><span class="lg"><span class="o"></span>ATC benchmark (≈ 2025)</span><span class="lg"><span class="d"></span>Sold for 2027</span><span class="note">† see note</span></p>
+<div class="db" id="dumb"></div>
+<div class="sig"><span>Source: JAO; ACER Decision 09/2026, Annex 1</span><span class="me"><i></i>Tamás Borbáth, PhD</span></div>
+</figure>
+<div class="aside"><div class="kick">Note on the benchmark</div><p>† The benchmark is not always the plain 2025 yearly ATC. DE↔AT is set at 50% of 2025 (about 1,960 MW per direction then), so yearly DE–AT rights are roughly halved. Polish borders use the 5th percentile of 2025 day-ahead ATCs, and SI→HR is the 2025 value plus 100 MW. Post-split benchmark = Annex 1 pre-split value × 0.8.</p></div>
+</div></section>
+
+<section id="prices"><div class="wrap two">
+<div>
+<div class="kick">Results · Prices</div>
+<h2 class="head"><span class="n">3</span><span>Prices mostly follow the futures market</span></h2>
+<p>Every border is auctioned in both directions, and each right is a one-sided option. Futures for 2027 say power in Belgium will cost €25.65/MWh more than in France. FR→BE pays that gap on average and loses nothing in the quarter-hours when France is more expensive, so it should cost at least the gap. BE→FR pays only in those reversal quarter-hours, so it should cost much less, but more than zero. A negative futures gap does not make a right a bad buy: it marks the cheaper of the two rights on the same border. The chart therefore puts both rights of each border at the size of its gap.</p>
+<p>The rights the futures favour sit close to the diagonal, where price equals gap. FR→DE cleared at €26.96 against a €26.53 gap. Three cleared below it: FR→BE (−11%), PL→SK (−18%) and PL→CZ (−18%). The opposite rights cost €1.37–8.81, the price of the reversal quarter-hours.</p>
+<p>The two prices on a border are linked. Since max(0, gap) = gap + max(0, −gap), the favoured right is worth the futures gap plus the opposite right, so each filled dot should sit as far above the diagonal as its hollow dot sits above zero. On 15 of 19 borders it sits lower than that, the pattern ACER reads as underpricing (section 4).</p>
+</div>
+<figure class="cf">
+<div class="tab"></div>
+<div class="ct">The right the futures favour prices near the gap; three sit below it</div>
+<div class="cs">Auction price (vertical) against the border’s Cal-27 futures gap (horizontal), €/MWh; both rights of a border share one gap and are joined by a line</div>
+<div class="fig" id="sc" role="img" aria-label="Scatter of auction price against futures gap: both directions of each of 19 borders plotted at the size of that border's futures gap" style="min-height:400px"><svg id="scS"></svg><div class="tip" id="scTip"></div></div>
+<p style="margin:6px 0 0"><span class="lg"><span class="d"></span>Right the futures favour</span><span class="lg"><span class="o" style="border-color:var(--ink-3)"></span>Opposite right, same border</span><span class="lg"><span class="sw" style="background:var(--ink)"></span>Price = gap</span></p>
+<div class="sig"><span>Source: JAO; EEX Cal-27 base via JAO, 02/12/2026</span><span class="me"><i></i>Tamás Borbáth, PhD</span></div>
+</figure>
+</div></section>
+
+<section id="history"><div class="wrap">
+<div class="kick">Context · ACER monitoring</div>
+<h2 class="head"><span class="n">4</span><span>Rights have been sold cheaply for years, and 2027 follows the pattern</span></h2>
+<p>ACER finds that over twelve years TSOs collected about 10% less from these rights than they paid out, a transfer of over €2 billion to holders. A sharper test compares the price difference between both directions of a border with the futures gap; across the eleven borders ACER tracks, rights priced 9.9% below it in 2021–26. In 2027 most large Core borders are again below it.</p>
+<div class="two" style="margin-top:24px">
+<figure class="cf">
+<div class="tab"></div>
+<div class="ct">Holders came out ahead in eight of twelve years</div>
+<div class="cs">Auction income minus payout, all EU rights, % of payout; negative = holders gained; 2026 partial</div>
+<div class="fig" id="f7" style="min-height:290px"><svg id="f7S"></svg></div>
+<div class="sig"><span>Source: ACER MMR 2026, Fig. 7</span><span class="me"><i></i>Tamás Borbáth, PhD</span></div>
+</figure>
+<figure class="cf">
+<div class="tab"></div>
+<div class="ct">Most large Core borders price below the futures gap again</div>
+<div class="cs">(P<sub>favoured</sub> − P<sub>opposite</sub> − futures gap) / futures gap, %; Core borders in ACER’s Fig. 8 with a 2027 gap of at least €1/MWh</div>
+<p style="margin:0 0 6px"><span class="lg"><span class="o"></span>ACER 2021–26 average</span><span class="lg"><span class="d"></span>Yearly 2027</span></p>
+<div id="f8"></div>
+<p class="note" style="margin:8px 0 0">Spread-weighted 2027 Core aggregate (gaps ≥ €1): <span id="agg" class="mono"></span>, one observation. ACER also reports BE–DE (+7.1%), BE–NL (−1.6%) and DE–NL (−7.0%); their 2027 gaps were below €1, where the ratio is not meaningful.</p>
+<div class="sig"><span>Source: ACER MMR 2026, Fig. 8; JAO; EEX via JAO</span><span class="me"><i></i>Tamás Borbáth, PhD</span></div>
+</figure>
+</div>
+</div></section>
+
+<section id="fairvalue"><div class="wrap">
+<div class="kick">Theory · For traders</div>
+<h2 class="head"><span class="n">5</span><span>Below the futures gap, a right plus a hedge locks in a minimum gain</span></h2>
+<div class="two">
+<div>
+<p>The right and the futures settle on the same day-ahead prices, which gives a bound that holds whatever happens. Buy 1 MW of A→B at price P. After the results, sell Cal-27 base in zone B at F<sub>B</sub> and buy it in zone A at F<sub>A</sub>. Per MWh, averaging over the 35,040 quarter-hours t of 2027:</p>
+<div class="eq">
+<div>Right&nbsp;&nbsp;avg<sub>t</sub> max(0, s<sub>B,t</sub> − s<sub>A,t</sub>) − P</div>
+<div>Hedge&nbsp;&nbsp;(F<sub>B</sub> − F<sub>A</sub>) − avg<sub>t</sub> (s<sub>B,t</sub> − s<sub>A,t</sub>)</div>
+<div class="t">Total&nbsp;&nbsp;(F<sub>B</sub> − F<sub>A</sub> − P) + avg<sub>t</sub> max(0, s<sub>A,t</sub> − s<sub>B,t</sub>)</div>
+</div>
+<p>The last term is never negative: it is what the hedge earns in quarter-hours when the gap reverses. So the total cannot fall below F<sub>B</sub> − F<sub>A</sub> − P per MWh. No-arbitrage requires P ≥ F<sub>B</sub> − F<sub>A</sub>, and a fair price sits above that by the value of the reversal quarter-hours.</p>
+<p>Read the other way, A→B plus the hedge is a synthetic B→A right: it pays exactly in the reversal quarter-hours and costs P − (F<sub>B</sub> − F<sub>A</sub>). ACER’s two-direction test compares that cost with the auction price of B→A, as in put–call parity. Where the auctioned B→A costs more, a riskless profit would require selling B→A, which the auction does not allow.</p>
+</div>
+<figure class="cf">
+<div class="tab"></div>
+<div class="ct">FR→BE plus a futures hedge never earns less than €2.90/MWh</div>
+<div class="cs">Payoff per MWh against the realised quarter-hourly gap s<sub>BE</sub> − s<sub>FR</sub>, €/MWh; P = €22.75, F<sub>BE</sub> − F<sub>FR</sub> = €25.65</div>
+<div class="fig" id="po" role="img" aria-label="Payoff of right plus futures hedge for FR to BE, never below 2.90 euro per MWh" style="min-height:330px"><svg id="poS"></svg></div>
+<p style="margin:6px 0 0"><span class="lg"><span class="sw f"></span>Combined</span><span class="lg"><span class="sw"></span>Right, net of price</span><span class="lg"><span class="sw dash"></span>Futures hedge</span></p>
+<div class="sig"><span>Source: JAO; EEX via JAO; my calculation</span><span class="me"><i></i>Tamás Borbáth, PhD</span></div>
+</figure>
+</div>
+<div class="two" style="margin-top:36px">
+<figure class="cf">
+<div class="tab"></div>
+<div class="ct">Only three directions cleared below the futures gap</div>
+<div class="cs">Locked minimum F<sub>in</sub> − F<sub>out</sub> − P for the right the futures favour on each of the 19 borders, €/MWh; negative = price above the gap, paid for the reversal quarter-hours</div>
+<div id="floor"></div>
+<div class="sig"><span>Source: JAO; EEX via JAO; my calculation</span><span class="me"><i></i>Tamás Borbáth, PhD</span></div>
+</figure>
+<div>
+<h3 style="margin-bottom:10px">What the three gaps are worth on paper</h3>
+<div class="scroll"><table class="num" id="fvT"><thead><tr><th>Direction</th><th>Futures gap</th><th>Price</th><th>Floor</th><th>€ per MW-year</th><th>On MW sold</th></tr></thead><tbody></tbody></table></div>
+<p style="margin-top:14px">On the snapshot prices, FR→BE, PL→SK and PL→CZ holders locked in at least <b id="fvTot"></b>, plus the value of the reversal quarter-hours. On the other 16 borders the favoured right cleared above the gap, as option theory predicts.</p>
+</div>
+</div>
+<h3 style="margin:36px 0 14px;font-size:22px">Why it is not a free lunch</h3>
+<div class="cards lim">
+<div class="card"><h3>Stale quote</h3><p>The futures prices are from before the auction. Once results are out they move, as all winners hedge the same way at once, which narrows the gap left to lock in.</p></div>
+<div class="card"><h3>Thin hedge legs</h3><p>Two of the three gaps are on Polish borders, where Cal-27 futures trade far less than DE or FR. Bid–ask and market impact can absorb a €2.70–3.91 floor.</p></div>
+<div class="card"><h3>Payout not fully firm</h3><p>Curtailment compensation can be capped under the harmonised allocation rules, and reduction periods pay nothing. Futures settle on every quarter-hour regardless.</p></div>
+<div class="card"><h3>Capital</h3><p>Credit cover at JAO plus futures margin for about 13 months. The cost of capital comes off the floor.</p></div>
+<div class="card"><h3>Fees, no exit</h3><p>Auction, exchange and clearing fees apply. There is no liquid secondary market, so the position is buy-and-hold.</p></div>
+<div class="card"><h3>Parity gap untradeable</h3><p>On DE–FR, FR→DE plus futures builds a DE→FR right for €0.43/MWh, against €3.81 in the auction. Locking that in means selling DE→FR, which the auction does not allow; it only helps a buyer who wanted DE→FR anyway.</p></div>
+</div>
+<p style="margin-top:20px">I read the gap as the price of these frictions rather than free money. Where both legs are liquid, as on FR→BE, it is a real edge for firms whose futures legs already sit in their book, such as a French generator selling into Belgium.</p>
+</div></section>
+
+<section id="method"><div class="wrap two">
+<div>
+<div class="kick">Technical · Capacity calculation</div>
+<h2 class="head"><span class="n">6</span><span>Under the hood: 24 grid snapshots, merged, then pinned to the benchmark</span></h2>
+<p>The Core coordinated capacity calculator (TSCNET and Coreso) builds one flow-based domain for the year under the Core long-term capacity calculation methodology (Art. 10 FCA). Each constraint is a critical network element and contingency (CNEC) with a remaining available margin (RAM); power transfer distribution factors (PTDFs) say how much each exchange loads it. JAO then clears all 38 directions against the domain.</p>
+<div class="steps" role="group" aria-label="Calculation stage" id="steps"></div>
+<div id="stepTxt"></div>
+<div class="scroll"><table class="par" aria-label="Yearly versus monthly parameters">
+<thead><tr><th>Parameter</th><th>Yearly (Y-1)</th><th>Monthly (M-1)</th></tr></thead>
+<tbody>
+<tr><td>Timestamps</td><td>24 (2 per month)</td><td>8–10 (2 per week)</td></tr>
+<tr><td>CNEC selection</td><td>max zone-to-zone PTDF ≥ 5%</td><td>same</td></tr>
+<tr><td>Default min RAM</td><td>20% of Fmax</td><td>10% of Fmax</td></tr>
+<tr><td>ATC benchmark</td><td>min = max, pre-split</td><td>min = max, seasonal</td></tr>
+<tr><td>Splitting factor</td><td>0.8 (0.65 new HVDC)</td><td>none</td></tr>
+<tr><td>Remedial actions / TSO validation</td><td>none / not applied</td><td>none / not applied</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">DC load flow at go-live. Monthly domains also net out capacity already allocated in the yearly auction.</p>
+</div>
+<figure class="cf">
+<div class="tab"></div>
+<div class="ct">Four steps turn 24 grid snapshots into one yearly domain</div>
+<div class="cs">Net exchange on two borders, MW; each straight edge is one CNEC, PTDF·exchange ≤ RAM (illustrative)</div>
+<div class="fig" id="dom" role="img" aria-label="Illustrative flow-based domain construction" style="min-height:400px"><svg id="domS"></svg></div>
+<div class="sig"><span>Source: illustrative, method per Core LTCCM</span><span class="me"><i></i>Tamás Borbáth, PhD</span></div>
+</figure>
+</div></section>
+
+<section><div class="wrap">
+<div class="kick">Outlook</div>
+<h2 class="head"><span class="n">7</span><span>What I will watch next</span></h2>
+<div class="cards">
+<div class="card"><h3>The benchmark is the real lever</h3><p>With yearly min = max, volume is close to an administrative choice. The annual benchmark review will set 2028 volumes more than the grid model.</p></div>
+<div class="card"><h3>Revenue adequacy</h3><p>Long-term rights no longer enter the day-ahead domain, so payouts come from shared Core congestion income. The MaxATC cap keeps them proportional.</p></div>
+<div class="card"><h3>Money at stake</h3><p><span id="rev" class="mono"></span> paid for 2027 (MW × price × 8,760 MWh per MW over the year, before returns and curtailment); FR→BE and FR→DE alone <span id="revfr" class="mono"></span>.</p></div>
+<div class="card"><h3>Next data</h3><p>Final yearly results after 8 December. The January 2027 monthly calculation runs 14–18 December, with bidding from 21 December.</p></div>
+</div>
+</div></section>
+
+<section id="reading"><div class="wrap">
+<div class="kick">Further reading</div>
+<h2 class="head"><span class="n">8</span><span>Where to go deeper</span></h2>
+<div class="read">
+<div><h3>Foundations</h3><ul class="src">
+<li><a href="https://doi.org/10.1007/BF00133621">Hogan, W. (1992). Contract networks for electric power transmission. Journal of Regulatory Economics 4, 211–242.</a> The paper that introduced financial transmission rights.</li>
+<li><a href="https://www.wiley-vch.de/en/areas-interest/engineering/power-system-economics-978-0-471-15040-4">Stoft, S. (2002). Power System Economics: Designing Markets for Electricity. Wiley-IEEE Press.</a> Congestion pricing and FTRs from first principles.</li>
+<li><a href="https://www.wiley-vch.de/de/fachgebiete/ingenieurwesen/fundamentals-of-power-system-economics-978-1-119-21324-6">Kirschen, D. and Strbac, G. (2018). Fundamentals of Power System Economics, 2nd ed. Wiley.</a> The transmission-and-markets chapter is the standard primer.</li>
+</ul></div>
+<div><h3>The European debate</h3><ul class="src">
+<li><a href="https://www.acer.europa.eu/acer-policy-paper-further-development-eu-electricity-forward-market">ACER (2023). Policy paper on the further development of the EU electricity forward market.</a> Hubs, FTR obligations and flow-based allocation as remedies.</li>
+<li><a href="https://www.acer.europa.eu/sites/default/files/documents/Publications/ACER-Monitoring-Report-electricity-market-integration-2026.pdf">ACER (2026). Progress of EU electricity wholesale market integration.</a> LTTR valuation, Figs. 7–8, and the <a href="https://www.acer.europa.eu/data/dashboards/valuation-long-term-transmission-rights-eu-electricity-market-integration-2025">valuation dashboard</a>.</li>
+<li><a href="https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Network%20codes%20documents/NC%20FCA/publications/Presentation_from_the_7th_ACER_-_ENTSO-E_Public_Workshop_on_the_Long-Term_Flow-Based_Allocation.pdf">ACER–ENTSO-E 7th public workshop on long-term flow-based allocation.</a></li>
+<li><a href="https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Network%20codes%20documents/Implementation/ccr/2025/20251016_CoreCE_Consultative_Group_Meeting_materials__FV_.pdf">Core/CE Consultative Group, 16/10/2025.</a> Benchmark design and revenue adequacy.</li>
+</ul></div>
+<div><h3>The rules</h3><ul class="src">
+<li><a href="https://eur-lex.europa.eu/eli/reg/2016/1719/oj">Regulation (EU) 2016/1719 on forward capacity allocation (FCA).</a></li>
+<li><a href="https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/ACER-Decision-09-2026-Core-Longterm-CCM-Amendment-Annex-I.pdf">ACER Decision 09/2026, Core LTCCM amendment, Annex I.</a> ATC benchmark, Table A1.</li>
+<li><a href="https://www.acer.europa.eu/sites/default/files/documents/Individual%20Decisions_annex/ACER%20Decision%2015-2021%20on%20the%20Harmonised%20Allocation%20Rules%20for%20Long-term%20Transmission%20Rights%20-%20Annex%20I_0.pdf">Harmonised allocation rules for LTTRs (ACER Decision 15/2021, Annex I).</a> Curtailment and compensation.</li>
+<li><a href="https://www.entsoe.eu/bites/ccr-core/long-term/">ENTSO-E, Core CCR long-term process explained.</a></li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="data"><div class="wrap">
+<div class="kick">Data</div>
+<h2 class="head"><span class="n">9</span><span>All 38 directions</span></h2>
+<p class="note">Select a heading to sort. Data: <a href="https://www.jao.eu/news/ltfba-allocation-results-successfully-distributed">JAO provisional results, CORE--Y-BASE-------270101-01 (04/12/2026)</a>; futures gap from <a href="https://www.jao.eu/news/core-y-base-270101-01-auction-forward-capacity">JAO’s EEX price file (02/12/2026)</a>; benchmark from ACER Decision 09/2026, Annex 1; go-live from the <a href="https://www.entsoe.eu/news/2026/11/30/new-european-capacity-allocation-system-will-support-more-efficient-electricity-markets/">ENTSO-E press release (30/11/2026)</a>.</p>
+<div class="scroll"><table class="num" id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:12px">Download as CSV: <a href="data/core_y2027_directions.csv">all 38 directions</a> · <a href="data/core_y2027_border_premium.csv">premium per border</a> · <a href="data/atc_benchmark_annex1_yearly.csv">ATC benchmark (Annex I)</a> · <a href="data/acer_mmr2026_fig7_ex_post_premium.csv">ACER Fig. 7</a> · <a href="data/acer_mmr2026_fig8_forward_premium.csv">ACER Fig. 8</a>. The derived files are rebuilt by <a href="scripts/build_data.py">build_data.py</a>.</p>
+</div></section>
+
+<section class="end"><div class="wrap author">
+<div>
+<div class="kick">About the author</div>
+<h2>Tamás Borbáth, PhD</h2>
+<p>Power systems expert in Brussels, working on capacity calculation and coordination services for European TSOs at Coreso. PhD from KU Leuven on cross-border transmission and resource adequacy. I write in-depth pieces like this one on European power markets and the grid behind them.</p>
+</div>
+<div class="go">
+<a class="pri" href="../">More analysis</a>
+<a href="https://www.linkedin.com/in/tamas-borbath/">Follow on LinkedIn</a>
+<a href="../../">About me</a>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Tamás Borbáth, PhD · My own analysis of public data. Provisional auction results; not investment advice.</span><nav aria-label="Site"><a href="../../">Home</a><a href="../">Analysis</a><a href="https://www.linkedin.com/in/tamas-borbath/">LinkedIn</a><a href="mailto:me@tamas-borbath.eu">me@tamas-borbath.eu</a></nav><p class="dis">Views are my own and do not reflect the views of any of my present or past employers.</p></div></footer>
+
+<script>
+{
+const D=[["AT-CZ",3836,281,3.5,-4.74,200,514],["AT-DE",10920,921,3.44,-12.48,980,703],["AT-HU",4825,307,11.67,9.27,250,584],["AT-SI",3556,244,5.67,3.37,300,446],["BE-DE",3849,260,7.41,0.88,260,583],["BE-FR",4348,264,2.01,-25.65,250,523],["BE-NL",5072,453,5.11,0.28,473,579],["CZ-AT",3431,117,8.26,4.74,200,547],["CZ-DE",4622,595,2.31,-7.74,600,488],["CZ-PL",2688,393,4.73,-15.06,310,327],["CZ-SK",4421,495,8.51,6.98,500,502],["DE-AT",11395,1015,14.9,12.48,980,795],["DE-BE",4215,260,5.5,-0.88,260,569],["DE-CZ",3623,325,9.01,7.74,300,453],["DE-FR",7508,557,3.81,-26.53,600,689],["DE-NL",6564,849,3.75,-0.6,827,603],["DE-PL",2960,170,8.81,-7.32,226,346],["FR-BE",9663,1570,22.75,25.65,1600,532],["FR-DE",8905,1029,26.96,26.53,1000,642],["HR-HU",2777,245,5.79,4.5,400,408],["HR-SI",3008,577,1.37,-1.4,500,396],["HU-AT",4896,320,3.55,-9.27,250,600],["HU-HR",2863,387,1.73,-4.5,500,411],["HU-RO",3519,359,2.41,-9,350,448],["HU-SI",2528,171,2.61,-5.9,150,414],["HU-SK",4843,749,1.53,-7.03,800,447],["NL-BE",4880,514,3.76,-0.28,473,513],["NL-DE",6098,791,4.81,0.6,827,590],["PL-CZ",2125,179,12.36,15.06,284,291],["PL-DE",1959,226,9.74,7.32,203,293],["PL-SK",2185,309,18.13,22.04,247,317],["RO-HU",3350,347,10.36,9,350,472],["SI-AT",2577,288,2.51,-3.37,300,432],["SI-HR",3501,592,2.27,1.4,600,400],["SI-HU",2468,152,7.58,5.9,150,432],["SK-CZ",4199,382,2.31,-6.98,400,450],["SK-HU",5420,743,8.21,7.03,700,518],["SK-PL",2258,306,4.3,-22.04,334,312]]
+.map(([b,req,mw,p,fwd,bench,nb])=>({b,req,mw,p,fwd,bench,nb,dev:(mw-bench)/bench,rev:mw*p*8760}));
+const BY=Object.fromEntries(D.map(d=>[d.b,d]));
+const EXC=new Set(["DE-AT","AT-DE","CZ-PL","PL-CZ","DE-PL","PL-DE","PL-SK","SK-PL","SI-HR"]);
+const nf=(x,d=0)=>x.toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d}).replace("-","−");
+const sg=(x,d=0)=>(x>0?"+":"")+nf(x,d);
+const arrow=b=>b.replace("-","→");
+const opp=b=>b.split("-").reverse().join("-");
+const sum=k=>D.reduce((s,d)=>s+d[k],0);
+const MW=sum("mw"),BM=sum("bench"),REQ=sum("req"),REV=sum("rev");
+const pcol=p=>{const t=Math.min(1,p/27);return t<.5?`color-mix(in oklab,var(--seq-4) ${Math.round(t*200)}%,var(--seq-2))`:`color-mix(in oklab,var(--seq-5) ${Math.round((t-.5)*200)}%,var(--seq-4))`};
+
+/* key figures */
+document.getElementById("stats").innerHTML=[
+ [nf(MW/1000,1)+" GW","Sold in total: about the same as the 2025 reference, "+nf(100*(BM-MW)/BM,1)+"% less."],
+ ["−42%","But the split moved: CZ→AT lost 42%, AT→CZ gained 41%. Borders now share one grid limit."],
+ ["€26.96","FR→DE price per MWh against a €26.53 futures gap: prices track the market."],
+ ["3 of 19","Borders where the right the futures favour sold below the futures gap. On paper a locked-in gain; in practice costs eat most of it."],
+ ["€"+nf(REV/1e9,2)+" bn","Paid for 2027 rights by 123 winning companies (126 took part), with "+nf(REQ/MW,1)+"× more capacity requested than sold."]
+].map(([v,t])=>`<div class="stat"><b>${v}</b><span>${t}</span></div>`).join("");
+document.getElementById("rev").textContent="€"+nf(REV/1e9,2)+" bn";
+document.getElementById("revfr").textContent="€"+nf((BY["FR-BE"].rev+BY["FR-DE"].rev)/1e6)+" m";
+
+/* tooltips */
+const tipOn=(fig,tip,sel,html)=>{fig.addEventListener("pointermove",e=>{const el=e.target.closest(sel);if(!el){tip.style.opacity=0;return}tip.innerHTML=html(el.dataset.k);const r=fig.getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+250>r.width)x=e.clientX-r.left-250;tip.style.left=Math.max(4,x)+"px";tip.style.top=y+"px";tip.style.opacity=1});fig.addEventListener("pointerleave",()=>tip.style.opacity=0)};
+const dirTip=k=>{const d=BY[k],o=BY[opp(k)];return `<b>${arrow(k)}</b><br>${nf(d.mw)} MW sold (benchmark ${nf(d.bench)})<br>€${nf(d.p,2)}/MWh; opposite ${arrow(o.b)} €${nf(o.p,2)}<br>Futures favour ${arrow(d.fwd>0?k:o.b)} by €${nf(Math.abs(d.fwd),2)}<br>${nf(d.req)} MW requested, ${d.nb} bids`};
+const grid=(x1,x2,y,zero)=>`<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" style="stroke:${zero?"var(--ink-2)":"var(--rule)"}"/>`;
+
+/* map */
+const P={FR:[.08,.66],BE:[.2,.36],NL:[.3,.08],DE:[.44,.38],PL:[.8,.18],CZ:[.62,.47],AT:[.56,.74],SK:[.8,.55],HU:[.8,.8],SI:[.5,.95],HR:[.68,.98],RO:[.98,.84]};
+const BORD=[...new Set(D.map(d=>d.b.split("-").sort().join("-")))];
+const mS=document.getElementById("mapS"),mF=document.getElementById("map");
+const drawMap=()=>{const W=mS.clientWidth,H=mS.clientHeight,pad=Math.min(40,W*.08),sc=Math.min(W,H)/520,R=Math.max(13,16*sc);
+ const xy=z=>[pad+P[z][0]*(W-2*pad),pad*.7+P[z][1]*(H-1.4*pad)];
+ let s="";
+ for(const bd of BORD){const [A,B]=bd.split("-");for(const [o,i] of [[A,B],[B,A]]){const d=BY[o+"-"+i];const [x1,y1]=xy(o),[x2,y2]=xy(i);const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux;
+  const w=Math.max(2,15*sc*d.mw/1570),off=w/2+1.5;
+  const ax=x1+ux*(R+3)+nx*off,ay=y1+uy*(R+3)+ny*off,bx=x2-ux*(R+3)+nx*off,by=y2-uy*(R+3)+ny*off;
+  const mx=x1+ux*L*.62+nx*off,my=y1+uy*L*.62+ny*off,a=Math.max(4.5,w*.7);
+  s+=`<g data-k="${d.b}"><line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" style="stroke:${pcol(d.p)}" stroke-width="${w}"/><path d="M${mx+ux*a} ${my+uy*a}L${mx-ux*a*.6+nx*a} ${my-uy*a*.6+ny*a}L${mx-ux*a*.6-nx*a} ${my-uy*a*.6-ny*a}Z" style="fill:var(--ink)" opacity=".55"/><line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="transparent" stroke-width="${Math.max(14,w+6)}"/></g>`}}
+ for(const z in P){const [x,y]=xy(z);s+=`<circle cx="${x}" cy="${y}" r="${R}" style="fill:var(--ink)"/><text class="nl" x="${x}" y="${y+4.5}" text-anchor="middle">${z}</text>`}
+ const [fx,fy]=xy("FR"),[dx,dy]=xy("DE");
+ if(W>=420)s+=`<text class="lab halo" x="${(fx+dx)/2}" y="${Math.max(fy,dy)+R+30*sc+10}" text-anchor="middle">FR→DE 1,029 MW at €26.96</text>`;
+ mS.innerHTML=s};
+const roMap=new ResizeObserver(drawMap);roMap.observe(mS);
+tipOn(mF,document.getElementById("mapTip"),"g[data-k]",dirTip);
+
+/* dumbbell */
+const vs=[...D].sort((a,b)=>a.dev-b.dev),vmax=1700;
+const row=d=>{const a=100*d.bench/vmax,b=100*d.mw/vmax;return `<div class="dr" title="${arrow(d.b)}: ${nf(d.mw)} MW vs benchmark ${nf(d.bench)} MW"><span class="lb">${arrow(d.b)}${EXC.has(d.b)?" †":""}</span><span class="trk"><i style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%"></i><span class="o" style="left:${a}%"></span><span class="d" style="left:${b}%"></span></span><span class="v">${sg(100*d.dev)}%</span></div>`};
+const scl=`<div class="dr" style="height:16px"><span></span><div class="scale"><span style="left:0">0</span><span style="left:${100*500/vmax}%;transform:translateX(-50%)">500</span><span style="left:${100*1000/vmax}%;transform:translateX(-50%)">1,000</span><span style="left:${100*1500/vmax}%;transform:translateX(-50%)">1,500</span></div><span></span></div>`;
+document.getElementById("dumb").innerHTML=`<div>${vs.slice(0,19).map(row).join("")}${scl}</div><div>${vs.slice(19).map(row).join("")}${scl}</div>`;
+
+/* scatter: both rights of each border at the size of that border's futures gap */
+const sS=document.getElementById("scS"),sF=document.getElementById("sc");
+const LBL={"FR-DE":[-10,-8,"end"],"FR-BE":[10,14,"start"],"PL-SK":[10,4,"start"],"PL-CZ":[10,4,"start"],"DE-AT":[-10,-6,"end"],"DE-FR":[-10,4,"end"],"BE-FR":[10,12,"start"]};
+const drawSc=()=>{const W=sS.clientWidth,H=sS.clientHeight,ml=30,mr=12,mt=10,mb=26;
+ const X=v=>ml+Math.abs(v)/30*(W-ml-mr),Y=v=>H-mb-v/30*(H-mt-mb);
+ let s="";
+ for(let v=0;v<=30;v+=10)s+=grid(ml,W-mr,Y(v),v===0)+`<text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ for(const v of(W<520?[0,10,20,30]:[0,5,10,15,20,25,30]))s+=`<text x="${X(v)}" y="${H-mb+18}" text-anchor="middle">${v}</text>`;
+ s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(30)}" y2="${Y(30)}" style="stroke:var(--ink)" stroke-width="1.5"/>`;
+ s+=`<text class="halo" x="${X(17)-8}" y="${Y(17)-8}" text-anchor="end">price = futures gap</text>`;
+ for(const d of D)if(d.fwd>0)s+=`<line x1="${X(d.fwd)}" x2="${X(d.fwd)}" y1="${Y(BY[opp(d.b)].p)}" y2="${Y(d.p)}" style="stroke:var(--context)" stroke-width="1.5"/>`;
+ for(const d of D){const f=d.fwd>0;s+=`<circle data-k="${d.b}" cx="${X(d.fwd)}" cy="${Y(d.p)}" r="${f?6:5}" style="fill:${f?"var(--accent)":"var(--paper)"};stroke:${f?"var(--paper)":"var(--ink-3)"}" stroke-width="2"/>`}
+ if(W>=420)for(const d of D)if(LBL[d.b]){const [dx,dy,an]=LBL[d.b];s+=`<text class="lab halo" x="${X(d.fwd)+dx}" y="${Y(d.p)+dy}" text-anchor="${an}">${arrow(d.b)}</text>`}
+ sS.innerHTML=s};
+const roSc=new ResizeObserver(drawSc);roSc.observe(sS);
+tipOn(sF,document.getElementById("scTip"),"circle[data-k]",dirTip);
+
+/* fig 7 */
+const F7=[[2015,-24.1],[2016,21.2],[2017,-23.3],[2018,-6.4],[2019,4.8],[2020,7.6],[2021,-48.3],[2022,-31.9],[2023,79.7],[2024,-29.8],[2025,-7.6],[2026,-7]];
+const s7=document.getElementById("f7S");
+const draw7=()=>{const W=s7.clientWidth,H=s7.clientHeight,mt=20,mb=24,ml=4;const Y=v=>mt+(85-v)/140*(H-mt-mb),bw=(W-ml)/F7.length;
+ let s=grid(ml,W,Y(50))+grid(ml,W,Y(-50));
+ s+=`<text x="${ml}" y="${Y(50)-5}">+50%</text><text x="${ml}" y="${Y(-50)+14}">−50%</text>`;
+ s+=`<line x1="${ml}" x2="${W}" y1="${Y(-9.73)}" y2="${Y(-9.73)}" style="stroke:var(--ink)" stroke-dasharray="4 4" stroke-width="1.25"/>`;
+ F7.forEach(([y,v],i)=>{const x=ml+i*bw+bw*.2,w=bw*.6,t=Math.min(Y(v),Y(0)),h=Math.abs(Y(v)-Y(0));s+=`<rect x="${x}" y="${t}" width="${w}" height="${h}" style="fill:${v<0?"var(--accent)":"var(--context)"}" opacity="${y===2026?.55:1}"><title>${y}: ${nf(v,1)}%</title></rect><text class="halo" style="font-family:var(--font-mono);font-size:11px" x="${x+w/2}" y="${v>=0?Y(v)-5:Math.max(Y(v)+13,Y(-9.73)+15)}" text-anchor="middle">${W<480&&i%2?"":sg(v,1)}</text><text x="${x+w/2}" y="${H-6}" text-anchor="middle">${W<480?"’"+String(y).slice(2):y}</text>`});
+ s+=grid(ml,W,Y(0),1);
+ s+=`<text class="lab halo" x="${ml+5*bw}" y="${Y(-9.73)+16}" text-anchor="middle">${W<520?"avg −9.7%":`12-year average<tspan x="${ml+5*bw}" dy="15">−9.7%</tspan>`}</text>`;
+ s7.innerHTML=s};
+const ro7=new ResizeObserver(draw7);ro7.observe(s7);
+
+/* fig 8 */
+const EEX={AT:156.43,BE:143.07,CZ:151.69,DE:143.95,FR:117.42,HR:161.2,HU:165.7,NL:143.35,PL:136.63,RO:156.7,SI:159.8,SK:158.67};
+const prem=(A,B)=>{const f=EEX[B]-EEX[A],s=Math.sign(f),num=(BY[A+"-"+B].p-BY[B+"-"+A].p)*s-Math.abs(f);return {f:Math.abs(f),v:100*num/Math.abs(f),num}};
+const ACER8=[["CZ-DE",8.5,67],["HU-SK",7.0,12],["BE-FR",-1.1,25],["AT-HU",-1.4,35],["DE-FR",-8.3,67],["AT-DE",-9.5,49],["AT-CZ",-25.1,22]];
+const lo=-30,hi=15,pos=v=>100*(v-lo)/(hi-lo),g8="grid-template-columns:4.6em minmax(0,1fr) 8em";
+document.getElementById("f8").innerHTML=ACER8.map(([b,a,n])=>{const [A,B]=b.split("-"),p=prem(A,B);return `<div class="dr" style="${g8}" title="${b}: ACER ${nf(a,1)}% (n=${n}), 2027 ${nf(p.v,1)}% on a €${nf(p.f,2)} gap"><span class="lb">${b.replace("-","–")}</span><span class="trk"><span class="z" style="left:${pos(0)}%"></span><i style="left:${Math.min(pos(a),pos(p.v))}%;width:${Math.abs(pos(p.v)-pos(a))}%"></i><span class="o" style="left:${pos(a)}%"></span><span class="d" style="left:${pos(p.v)}%"></span></span><span class="v">${sg(a,1)} → ${sg(p.v,1)}</span></div>`}).join("")+`<div class="dr" style="${g8};height:16px"><span></span><div class="scale"><span style="left:0">−30%</span><span style="left:${pos(0)}%;transform:translateX(-50%)">0</span><span style="right:0">+15%</span></div><span></span></div>`;
+let nu=0,de=0;for(const bd of BORD){const [A,B]=bd.split("-"),p=prem(A,B);if(p.f>=1){nu+=p.num;de+=p.f}}
+document.getElementById("agg").textContent=nf(100*nu/de,1)+"%";
+
+/* fair value floor */
+const IT=D.filter(d=>d.fwd>0).map(d=>({...d,fl:d.fwd-d.p})).sort((a,b)=>b.fl-a.fl);
+const flo=-7,fhi=5,fp=v=>100*(v-flo)/(fhi-flo);
+document.getElementById("floor").innerHTML=IT.map(d=>{const a=fp(Math.min(0,d.fl)),w=Math.abs(fp(d.fl)-fp(0));return `<div class="fr" title="${arrow(d.b)}: gap €${nf(d.fwd,2)} − price €${nf(d.p,2)} = €${nf(d.fl,2)}/MWh"><span class="lb">${arrow(d.b)}</span><span class="t"><b style="left:${a}%;width:${w}%;background:${d.fl>0?"var(--positive)":"var(--context)"}"></b><span class="z" style="left:${fp(0)}%"></span></span><span class="v">${sg(d.fl,2)}</span></div>`}).join("")+`<div class="fr" style="height:16px"><span></span><div class="scale"><span style="left:0">−€7</span><span style="left:${fp(0)}%;transform:translateX(-50%)">0</span><span style="right:0">+€5</span></div><span></span></div>`;
+const POS=IT.filter(d=>d.fl>0);let ftot=0;
+document.querySelector("#fvT tbody").innerHTML=POS.map(d=>{const t=d.fl*8760*d.mw;ftot+=t;return `<tr><td>${arrow(d.b)}</td><td>${nf(d.fwd,2)}</td><td>${nf(d.p,2)}</td><td>${sg(d.fl,2)}</td><td>€${nf(d.fl*8760)}</td><td>€${nf(t/1e6,1)} m</td></tr>`}).join("");
+document.getElementById("fvTot").textContent="€"+nf(ftot/1e6,1)+" m";
+
+/* payoff */
+const pS=document.getElementById("poS");
+const drawPo=()=>{const W=pS.clientWidth,H=pS.clientHeight,ml=30,mr=10,mt=10,mb=26,F=25.65,Pp=22.75;
+ const x0=-40,x1=60,y0=-40,y1=60,X=v=>ml+(v-x0)/(x1-x0)*(W-ml-mr),Y=v=>mt+(y1-v)/(y1-y0)*(H-mt-mb);
+ let s="";for(let v=-40;v<=60;v+=20)s+=grid(ml,W-mr,Y(v),v===0)+(v>-40?`<text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${nf(v)}</text>`:"");
+ for(const v of(W<520?[-40,0,40]:[-40,-20,0,20,40,60]))s+=`<text x="${X(v)}" y="${H-mb+18}" text-anchor="middle">${nf(v)}</text>`;
+ const ln=(f,st)=>`<polyline points="${[x0,0,x1].map(v=>`${X(v)},${Y(f(v))}`).join(" ")}" style="fill:none;${st}"/>`;
+ s+=ln(v=>Math.max(0,v)-Pp,"stroke:var(--context);stroke-width:1.5");
+ const hx=Math.max(x0,F-y1);s+=`<line x1="${X(hx)}" y1="${Y(F-hx)}" x2="${X(x1)}" y2="${Y(F-x1)}" style="stroke:var(--ink-2);stroke-width:1.25" stroke-dasharray="5 4"/>`;
+ s+=ln(v=>Math.max(0,-v)+F-Pp,"stroke:var(--accent);stroke-width:3");
+ s+=`<text class="lab halo" x="${W-mr}" y="${Y(F-Pp)-9}" text-anchor="end" style="fill:var(--text-accent)">floor €2.90/MWh</text>`;
+ s+=`<text class="halo" x="${X(-38)}" y="${Y(-9)}">${W<520?"reversals add value":"reversals lift it above the floor"}</text>`;
+ pS.innerHTML=s};
+const roPo=new ResizeObserver(drawPo);roPo.observe(pS);
+
+/* method domain */
+const N=[[1,.15],[.35,1],[-.6,.8],[-1,-.2],[-.4,-1],[.7,-.75],[.95,.6]].map(([a,b])=>{const l=Math.hypot(a,b);return [a/l,b/l]});
+const base=[620,560,600,640,580,620,700];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const TS=Array.from({length:24},()=>base.map(r=>r*(0.62+0.55*rnd())));
+const merged=base.map((_,k)=>Math.min(...TS.map(t=>t[k])));
+const BX=[380,300],pre=[BX[0]/.8,BX[1]/.8];
+const ind=(n,b)=>Math.abs(n[0])*b[0]+Math.abs(n[1])*b[1];
+const adj=N.map(n=>ind(n,pre)),fin=adj.map(r=>r*.8);
+const clip=rs=>{let poly=[[-2000,-2000],[2000,-2000],[2000,2000],[-2000,2000]];N.forEach((n,k)=>{const f=p=>n[0]*p[0]+n[1]*p[1]-rs[k];const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],fa=f(a),fb=f(b);if(fa<=0)out.push(a);if((fa<0&&fb>0)||(fa>0&&fb<0)){const t=fa/(fa-fb);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])])}}poly=out});return poly};
+const STEPS=[
+ ["1 · Snapshots","<h3>24 timestamp domains</h3><p>Two peak-time timestamps per month: the one with most planned outages relevant to Core, plus a reference Wednesday at 12:30. Each gets a seasonal common grid model with outages applied, CNECs with a zone-to-zone PTDF of at least 5%, and a minimum RAM of 20% of Fmax.</p>"],
+ ["2 · Merge","<h3>Intersection of all snapshots</h3><p>After presolve, only the most constraining CNECs across the 24 domains are kept. The merged domain is valid in every snapshot, and therefore small.</p>"],
+ ["3 · Benchmark","<h3>RAM adjusted to the ATC benchmark</h3><p>Each limiting CNEC’s RAM is set to the flow the pre-split benchmark would induce: raised where the domain was tighter, capped where it was wider (min = max for yearly). The domain now passes through the benchmark corners.</p>"],
+ ["4 · Split","<h3>×0.8 for yearly, the rest to monthly</h3><p>All RAMs are multiplied by 0.8. Because the benchmark was divided by 0.8 beforehand, the yearly domain reproduces the benchmark ATCs, while its diagonal edges let bids trade capacity between borders.</p>"]];
+let step=3;
+const dS=document.getElementById("domS");
+const drawDom=()=>{const W=dS.clientWidth,H=dS.clientHeight,m=26,S=Math.min(W-2*m,H-2*m)/1500,cx=W/2,cy=H/2;
+ const pt=p=>`${cx+p[0]*S},${cy-p[1]*S}`,pg=(poly,st)=>`<polygon points="${poly.map(pt).join(" ")}" ${st}/>`,box=b=>[[-b[0],-b[1]],[b[0],-b[1]],[b[0],b[1]],[-b[0],b[1]]];
+ let s=`<line x1="${m/2}" y1="${cy}" x2="${W-m/2}" y2="${cy}" style="stroke:var(--rule-strong)"/><line x1="${cx}" y1="${m/2}" x2="${cx}" y2="${H-m/2}" style="stroke:var(--rule-strong)"/>`;
+ s+=`<text x="${W-m/2}" y="${cy-8}" text-anchor="end">Border 1</text><text x="${cx+8}" y="${m/2+8}">Border 2</text>`;
+ if(step===0)TS.forEach(t=>s+=pg(clip(t),`style="fill:none;stroke:var(--context)" stroke-width="1.25"`));
+ if(step>=1)s+=pg(clip(merged),step===1?`style="fill:color-mix(in oklab,var(--context) 30%,transparent);stroke:var(--ink-2)" stroke-width="2"`:`style="fill:none;stroke:var(--context)" stroke-width="1.25" stroke-dasharray="4 4"`);
+ if(step===2){s+=pg(clip(adj),`style="fill:color-mix(in oklab,var(--accent) 14%,transparent);stroke:var(--accent)" stroke-width="3"`);s+=pg(box(pre),`style="fill:none;stroke:var(--ink-2)" stroke-dasharray="6 4" stroke-width="1.5"`)}
+ if(step===3){s+=pg(clip(adj),`style="fill:none;stroke:var(--context)" stroke-width="1.25"`);s+=pg(clip(fin),`style="fill:color-mix(in oklab,var(--accent) 18%,transparent);stroke:var(--accent)" stroke-width="3"`);s+=pg(box(BX),`style="fill:none;stroke:var(--ink-2)" stroke-dasharray="6 4" stroke-width="1.5"`)}
+ s+=`<text class="lab halo" x="${m/2}" y="${H-m/2+4}">${["Snapshot domains","Merged domain","Adjusted domain; dashed = pre-split ATC box","Yearly domain; dashed = benchmark ATC box"][step]}</text>`;
+ dS.innerHTML=s};
+const stepsEl=document.getElementById("steps"),stepTxt=document.getElementById("stepTxt");
+const setStep=i=>{step=i;stepsEl.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));stepTxt.innerHTML=STEPS[i][1];drawDom()};
+stepsEl.innerHTML=STEPS.map((s,i)=>`<button type="button" class="btn" id="step${i}" aria-pressed="false">${s[0]}</button>`).join("");
+stepsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setStep([...stepsEl.children].indexOf(b))});
+const roDom=new ResizeObserver(drawDom);roDom.observe(dS);setStep(3);
+/* reserve the tallest step text so the table below does not jump */
+const fitTxt=()=>{stepTxt.style.minHeight="";let h=0;for(const s of STEPS){stepTxt.innerHTML=s[1];h=Math.max(h,stepTxt.offsetHeight)}stepTxt.innerHTML=STEPS[step][1];stepTxt.style.minHeight=h+"px"};
+fitTxt();addEventListener("resize",fitTxt);document.fonts&&document.fonts.ready.then(fitTxt);
+/* advance every 4 s while the figure is on screen, until the reader takes over */
+let auto=null,touched=false,hover=false,seen=false;
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+const stopAuto=()=>{clearInterval(auto);auto=null};
+const runAuto=()=>{if(touched||hover||!seen||auto||still.matches||document.hidden)return;auto=setInterval(()=>setStep((step+1)%STEPS.length),4000)};
+const takeOver=()=>{touched=true;stopAuto()};
+for(const el of [stepsEl,stepTxt,dS.parentElement]){
+ el.addEventListener("pointerdown",takeOver);
+ el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hover=true;stopAuto()}});
+ el.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){hover=false;runAuto()}})}
+stepsEl.addEventListener("focusin",takeOver);
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;seen?runAuto():stopAuto()},{threshold:.5}).observe(dS.parentElement);
+document.addEventListener("visibilitychange",()=>document.hidden?stopAuto():runAuto());
+
+/* table */
+const COLS=[["b","Direction",d=>arrow(d.b)],["req","Requested MW",d=>nf(d.req)],["mw","Sold MW",d=>nf(d.mw)],["bench","Benchmark MW",d=>nf(d.bench)+(EXC.has(d.b)?" †":"")],["dev","Change",d=>sg(100*d.dev)+"%"],["p","Price €/MWh",d=>nf(d.p,2)],["fwd","Futures gap €/MWh",d=>nf(d.fwd,2)],["nb","Bids",d=>nf(d.nb)]];
+const tb=document.getElementById("tbl");let sk="b",sd=1;
+const drawT=()=>{tb.tHead.rows[0].innerHTML=COLS.map(([k,l])=>`<th scope="col" aria-sort="${k===sk?(sd>0?"ascending":"descending"):"none"}"><button type="button" data-k="${k}">${l}${k===sk?(sd>0?" ▲":" ▼"):""}</button></th>`).join("");
+ tb.tBodies[0].innerHTML=[...D].sort((a,b)=>(a[sk]>b[sk]?1:a[sk]<b[sk]?-1:0)*sd).map(d=>`<tr>${COLS.map(c=>`<td>${c[2](d)}</td>`).join("")}</tr>`).join("")};
+tb.tHead.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;sd=k===sk?-sd:(k==="b"?1:-1);sk=k;drawT()});
+drawT();
+}
+/* theme toggle, shared with the rest of the site through localStorage "theme" */
+{
+const root=document.documentElement,btn=document.getElementById("theme-toggle"),media=matchMedia("(prefers-color-scheme: dark)");
+const apply=dark=>{root.setAttribute("data-theme",dark?"dark":"light");btn.textContent=dark?"Light":"Dark";btn.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme")};
+apply(root.getAttribute("data-theme")==="dark");
+btn.addEventListener("click",()=>{const next=root.getAttribute("data-theme")!=="dark";localStorage.setItem("theme",next?"dark":"light");apply(next)});
+media.addEventListener("change",e=>{if(!localStorage.getItem("theme"))apply(e.matches)});
+}
+</script>
+</body>
+</html>

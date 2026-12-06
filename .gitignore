@@ -1,2 +1,7 @@
 .DS_Store
 .idea/
+
+# Analysis working files: kept locally, not published.
+# Third-party PDFs are linked from each page instead of re-hosted.
+analysis/*/sources/*.pdf
+analysis/*/screenshots/

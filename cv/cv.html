@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamás Borbáth, PhD · CV</title>
+<!-- Source of tamas-borbath-cv.pdf (one A4 page). Edit this file, then re-render from this folder with:
+     chrome-headless-shell --no-sandbox --no-pdf-header-footer --virtual-time-budget=10000 --print-to-pdf=tamas-borbath-cv.pdf "file://$PWD/cv.html"
+     (--no-sandbox: Ubuntu blocks Chromium's sandbox; safe here, the page is local.) Check it stays one page: pdfinfo tamas-borbath-cv.pdf | grep Pages -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=block">
+<style>
+:root {
+  --fern-600: #2D6A4F; --fern-900: #163B2C;
+  --paper: #F4F0E5; --paper-sunk: #ECE6D8;
+  --rule: #DCD5C5;
+  --ink: #1A2326; --ink-2: #56615F;
+  --accent: var(--fern-600);
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-text: "IBM Plex Sans", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Menlo, monospace;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 8.6pt;
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  -webkit-font-smoothing: antialiased;
+}
+@media screen {
+  body { background: var(--paper-sunk); padding: 24px 0; }
+  .page { margin: 0 auto; box-shadow: 0 1px 2px rgba(26,35,38,.06), 0 8px 28px rgba(26,35,38,.07); }
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul { margin: 0; }
+
+.page {
+  width: 210mm; height: 297mm; overflow: hidden;
+  background: var(--paper);
+  display: flex; flex-direction: column;
+}
+.band { height: 8px; background: var(--fern-600); flex: none; }
+.in { flex: 1; display: flex; flex-direction: column; padding: 12mm 15mm 8mm; }
+
+/* Header */
+.top {
+  display: flex; justify-content: space-between;
+  font: 500 7pt var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent);
+}
+.top span + span { color: var(--ink-2); }
+h1 {
+  font: 600 27pt/1.05 var(--font-display);
+  margin-top: 4mm; letter-spacing: -.005em;
+}
+h1 span { color: var(--ink-2); font-weight: 400; }
+.lead {
+  font: 400 10.6pt/1.5 var(--font-display);
+  color: var(--ink-2); margin-top: 3mm;
+  text-wrap: pretty;
+}
+.contact {
+  display: flex; flex-wrap: wrap; gap: 0 5mm;
+  margin-top: 3.5mm; padding-bottom: 4.5mm; border-bottom: 1px solid var(--rule);
+  font: 400 7.8pt var(--font-mono); color: var(--ink-2);
+}
+.contact a { color: var(--accent); }
+
+/* Key figures */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; margin-top: 5mm; }
+.stat { border-top: 3px solid var(--accent); padding-top: 2.4mm; }
+.stat b { display: block; font: 600 19pt/1 var(--font-display); color: var(--accent); }
+.stat span { display: block; margin-top: 1.6mm; font-size: 7.9pt; line-height: 1.4; color: var(--ink-2); }
+
+/* Body columns */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 57mm; gap: 9mm; margin-top: 6.5mm; flex: 1; }
+.side { font-size: 8pt; }
+h2 {
+  font: 500 7pt var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 1.6mm; border-bottom: 1px solid var(--rule); margin-bottom: 2.8mm;
+}
+section + section { margin-top: 5mm; }
+
+/* Experience */
+.job + .job { margin-top: 4.2mm; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+h3 { font: 600 11.5pt/1.2 var(--font-display); }
+.when { font: 400 7.6pt var(--font-mono); color: var(--ink-2); white-space: nowrap; }
+.role { font-weight: 600; margin-top: .6mm; }
+.org { color: var(--ink-2); font-size: 7.9pt; }
+ul { padding: 0; list-style: none; margin-top: 1.4mm; }
+li { position: relative; padding-left: 3.6mm; text-wrap: pretty; }
+li + li { margin-top: .9mm; }
+li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: 1.8mm; height: 1.5px; background: var(--accent);
+}
+em { font-style: italic; }
+
+/* Sidebar entries */
+.entry + .entry { margin-top: 2.2mm; }
+.entry b { font-weight: 600; display: block; }
+.entry span { color: var(--ink-2); display: block; }
+.entry a b { color: var(--ink); }
+.more { display: block; margin-top: 2.2mm; color: var(--accent); font-weight: 500; }
+.plain p + p { margin-top: 1.4mm; }
+.plain span { color: var(--ink-2); }
+.was { font-weight: 400; font-size: 9pt; color: var(--ink-2); margin-left: 1mm; }
+.arr { width: 2.7mm; height: 1.8mm; margin: 0 1.2mm; vertical-align: .05em; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.more .arr { margin-right: 0; }
+
+/* Signature footer */
+.foot {
+  flex: none; display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--rule); padding-top: 3mm; margin-top: 5mm;
+  font-size: 7.6pt; color: var(--ink-2);
+}
+.me { display: flex; align-items: center; gap: 2.4mm; font-weight: 600; color: var(--ink); }
+.me i { display: block; width: 22px; height: 7px; background: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="band" aria-hidden="true"></div>
+  <div class="in">
+
+    <header>
+      <p class="top"><span>Curriculum vitae · Power systems · Brussels</span><span>December 2026</span></p>
+      <h1>Tamás Borbáth<span>, PhD</span></h1>
+      <p class="lead">I work on Europe’s cross-border electricity grid, where power systems, markets and software meet. In&nbsp;twelve years I have seen it from four sides: a software vendor, ENTSO-E, academia and, now, a regional coordination centre for Europe’s grid operators.</p>
+      <p class="contact">
+        <a href="mailto:me@tamas-borbath.eu">me@tamas-borbath.eu</a>
+        <a href="https://tamas-borbath.eu/">tamas-borbath.eu</a>
+        <a href="https://www.linkedin.com/in/tamas-borbath/">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=8o80RG0AAAAJ">Google Scholar</a>
+        <a href="https://github.com/tamas-borbath">GitHub</a>
+      </p>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b>12 years</b><span>working with transmission system operators in Europe and beyond</span></div>
+      <div class="stat"><b>30+ countries</b><span>on five continents where I have delivered work for grid operators</span></div>
+      <div class="stat"><b>PhD</b><span>KU Leuven, 2024, on cross-border transmission and resource adequacy</span></div>
+    </div>
+
+    <div class="cols">
+
+      <main>
+        <section>
+          <h2>Experience</h2>
+
+          <article class="job">
+            <div class="job-head"><h3><a href="https://www.coreso.eu/">Coreso</a></h3><span class="when">Oct 2024 – now</span></div>
+            <p class="role">Senior Service Engineer</p>
+            <p class="org">Regional coordination centre for European grid operators · Brussels</p>
+            <ul>
+              <li>Lead Coreso’s readiness for the Central Europe day-ahead capacity calculation.</li>
+              <li>Took coordinated HVDC remedial actions from concept to a live trial with three TSOs.</li>
+              <li>Drive the open-sourcing of Coreso’s PowSyBl-based grid model merging tools.</li>
+              <li>Teach a yearly two-day expert course on flow-based capacity calculation.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head"><h3><a href="https://www.esat.kuleuven.be/electa">KU Leuven &amp; EnergyVille</a></h3><span class="when">Sep 2019 – Sep 2024</span></div>
+            <p class="role">Doctoral Researcher</p>
+            <p class="org">ELECTA research group, Electrical Engineering · Leuven &amp; Genk</p>
+            <ul>
+              <li>Thesis: <a href="https://www.kuleuven.be/doctoraatsverdediging/fiches/3E19/3E190953.htm"><em>The Role of Transmission Networks in Resource Adequacy: A Cross-Border Perspective</em></a>.</li>
+              <li>Work package lead in a European Commission research project. Studies for CREG, the Belgian energy regulator, and the federal energy administration.</li>
+              <li>Published in <em>Applied Energy</em> and at IEEE PowerTech, EEM and ACDC. Supervised three master’s theses.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head"><h3><a href="https://www.entsoe.eu/">ENTSO-E</a></h3><span class="when">Jul 2018 – Aug 2019</span></div>
+            <p class="role">Application Lead, Digital Section</p>
+            <p class="org">European Network of Transmission System Operators for Electricity · Brussels</p>
+            <ul>
+              <li>Led the Transparency Platform and the other pan-European platforms that publish Europe’s electricity market and system data, serving all member TSOs.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-head"><h3>General Electric <span class="was">formerly Alstom Grid</span></h3><span class="when">Nov 2014 – Jul 2018</span></div>
+            <p class="role">Power Engineer<svg class="arr" viewBox="0 0 12 8" aria-label="then"><path d="M0 4h10.5M7.5 1l3 3-3 3"/></svg>Software Engineering Specialist<svg class="arr" viewBox="0 0 12 8" aria-label="then"><path d="M0 4h10.5M7.5 1l3 3-3 3"/></svg>Services Specialist</p>
+            <p class="org">Control-room software for power system operators · Bucharest &amp; Redmond, WA</p>
+            <ul>
+              <li>Delivered grid models and data solutions for 20+ system operators on five continents.</li>
+              <li>Coordinated development of <em>e-terra</em>source, GE’s CIM-based network modelling product.</li>
+              <li>Enabled model exchange for the Western Energy Imbalance Market in North America, and led data engineering for a national energy management system.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="plain">
+          <h2>Outside work</h2>
+          <p>Ironman-distance triathlete, marathon runner and 50 km ultra-trail finisher.</p>
+        </section>
+      </main>
+
+      <aside class="side">
+        <section>
+          <h2>Education</h2>
+          <div class="entry"><b>PhD in Engineering Science</b><span>KU Leuven, Belgium · 2024</span></div>
+          <div class="entry"><b>MEng in Power Engineering</b><span>Politehnica University of Bucharest · 2016</span></div>
+          <div class="entry"><b>BEng in Power Engineering</b><span>Politehnica University of Bucharest · 2014</span></div>
+          <div class="entry"><b>Further training</b><span>Florence School of Regulation (certificates of excellence), Los Alamos National Laboratory, DTU</span></div>
+        </section>
+
+        <section>
+          <h2>Selected papers</h2>
+          <div class="entry"><a href="https://doi.org/10.1016/j.apenergy.2025.125810"><b>Sharing the shortfall: algorithmic solutions for fair demand curtailment in zonal power markets</b></a><span><em>Applied Energy</em>, 2025</span></div>
+          <div class="entry"><a href="https://doi.org/10.1016/j.apenergy.2023.122378"><b>Appropriate transmission grid representation for European resource adequacy assessments</b></a><span><em>Applied Energy</em>, 2024</span></div>
+          <div class="entry"><a href="https://doi.org/10.1049/icp.2023.1337"><b>Dynamic rating of HVDC interconnectors</b></a><span>ACDC, Glasgow, 2023</span></div>
+          <a class="more" href="https://scholar.google.com/citations?user=8o80RG0AAAAJ">Full list on Google Scholar<svg class="arr" viewBox="0 0 12 8" aria-hidden="true"><path d="M0 4h10.5M7.5 1l3 3-3 3"/></svg></a>
+        </section>
+
+        <section class="plain">
+          <h2>Community</h2>
+          <p>ENTSO-E working group on offshore areas</p>
+          <p>CIGRE C1 Belgian mirror committee</p>
+          <p>Core TSOs and ENTSO-E bidding zone review consultative groups</p>
+          <p>Member of IEEE PES and CIGRE</p>
+        </section>
+
+        <section class="plain">
+          <h2>Languages</h2>
+          <p>Hungarian <span>· native</span></p>
+          <p>English, Romanian <span>· full professional</span></p>
+          <p>French, German, Dutch <span>· basic</span></p>
+        </section>
+      </aside>
+
+    </div>
+
+    <footer class="foot">
+      <span class="me"><i aria-hidden="true"></i>Tamás Borbáth, PhD</span>
+      <span>tamas-borbath.eu</span>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>

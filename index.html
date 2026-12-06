@@ -4,242 +4,312 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tamás Borbáth, PhD</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <meta name="description" content="Power systems expert. Senior Service Engineer at Coreso.">
+  <meta name="theme-color" content="#2D6A4F">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23F4F0E5'/><rect x='5' y='12.5' width='22' height='7' fill='%232D6A4F'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="style.css">
   <script>
-    const saved = localStorage.getItem('theme');
-    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    })();
   </script>
 </head>
-<body>
-  <div class="container">
+<body id="top">
+  <div class="band" aria-hidden="true"></div>
 
-    <header>
-      <div class="header-top">
-        <h1>Tamás Borbáth, PhD</h1>
-        <nav>
-          <a href="#updates">Updates</a>
-          <a href="#works">Works</a>
-          <a href="#experience">Experience</a>
-          <a href="mailto:me@tamas-borbath.eu">Contact</a>
-          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">☾</button>
-        </nav>
-      </div>
-      <p class="tagline">Capacity Calculation & Offshore Coordination at <a href="https://www.coreso.eu/">Coreso</a> · Brussels, Belgium</p>
+  <div class="wrap">
+
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Tamás Borbáth, PhD — home">
+        <i class="tab" aria-hidden="true"></i><b>Tamás Borbáth</b><span>PhD</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#analysis">Analysis</a>
+        <a href="#updates">Updates</a>
+        <a href="#works">Works</a>
+        <a href="#experience">Experience</a>
+        <a href="mailto:me@tamas-borbath.eu">Contact</a>
+      </nav>
+      <button class="btn theme-toggle" id="theme-toggle" type="button">Dark</button>
     </header>
 
-    <section class="intro">
-      <p>I'm a power systems expert with a PhD from KU Leuven, where my research focused on cross-border transmission grids and resource adequacy in European electricity markets. Before academia, I built digital solutions for transmission system operators in 30+ countries at GE Digital and ENTSO-E. I develop coordination services for European TSOs at <a href="https://www.coreso.eu/">Coreso</a> in Brussels.</p>
-      <div class="links-row">
+    <main>
+
+      <section class="hero">
+        <div class="hero-head">
+          <p class="kicker">Capacity calculation · Offshore coordination · Coreso, Brussels</p>
+          <h1>Europe’s cross-border grid, from research to operations.</h1>
+        </div>
+        <div class="hero-body">
+          <p class="lead">I’m a power systems expert with a PhD from KU Leuven, where my research focused on cross-border transmission grids and resource adequacy in European electricity markets. Before academia, I built digital solutions for transmission system operators in 30+ countries at GE Digital and ENTSO-E. I develop coordination services for European TSOs at <a href="https://www.coreso.eu/">Coreso</a> in Brussels.</p>
+          <div class="hero-links">
+            <a class="btn" href="https://www.linkedin.com/in/tamas-borbath/">LinkedIn</a>
+            <a class="btn" href="https://scholar.google.com/citations?user=8o80RG0AAAAJ">Google Scholar</a>
+            <a class="btn" href="https://github.com/tamas-borbath">GitHub</a>
+            <a class="btn" href="cv/tamas-borbath-cv.pdf" type="application/pdf">CV (PDF)</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="analysis">
+        <div class="block-head">
+          <p class="kicker">Long reads</p>
+          <h2>Analysis</h2>
+          <p class="block-note">In-depth pieces on European power markets and cross-border capacity, built from public data.</p>
+          <a class="block-more" href="analysis/">All analysis →</a>
+        </div>
+        <ol class="posts">
+          <li>
+            <a class="card post" href="analysis/core-ltfba-2027/">
+              <span class="kicker"><time datetime="2026-12-05">5 Dec 2026</time> · Forward capacity · Core region</span>
+              <h3>Core’s first flow-based yearly auction sold the same capacity, more flexibly, and still a little cheap</h3>
+              <span class="dek">What changed when the Core TSOs sold all 38 border directions for 2027 against one grid model, how the prices compare with the futures market, and what ACER’s monitoring says about long-term rights.</span>
+              <span class="read">Read the analysis →</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block" id="updates">
+        <div class="block-head">
+          <p class="kicker">2023 – 2026</p>
+          <h2>Updates</h2>
+        </div>
+        <ol class="updates" reversed>
+          <li>
+            <time datetime="2026-12">Dec 2026</time>
+            <span class="tag tag--fern">Analysis</span>
+            <p>Published my first long-form analysis on this site: <a href="analysis/core-ltfba-2027/"><em>Core’s first flow-based yearly auction sold the same capacity, more flexibly, and still a little cheap.</em></a></p>
+          </li>
+          <li>
+            <time datetime="2025-07">Jul 2025</time>
+            <span class="tag tag--fern">Paper</span>
+            <p>Paper published in <a href="https://doi.org/10.1016/j.apenergy.2025.125810">Applied Energy</a>: <em>Sharing the Shortfall: Algorithmic Solutions for Fair Demand Curtailment in Zonal Power Markets.</em></p>
+          </li>
+          <li>
+            <time datetime="2025-06">Jun 2025</time>
+            <span class="tag">Race</span>
+            <p>Completed my first 50 km ultra at the <a href="https://thearctictriple.no/lofoten-ultratrail">Lofoten Ultra-Trail</a>, part of the <a href="https://thearctictriple.no/">Arctic Triple</a>, Norway.</p>
+          </li>
+          <li>
+            <time datetime="2024-10">Oct 2024</time>
+            <span class="tag tag--fern">Career</span>
+            <p>Began a new role in service development at <a href="https://www.coreso.eu/">Coreso</a>.</p>
+          </li>
+          <li>
+            <time datetime="2024-09">Sep 2024</time>
+            <span class="tag tag--fern">PhD</span>
+            <p>Successfully defended my PhD in a public defence ceremony. <em>Dr. Borbáth.</em></p>
+          </li>
+          <li>
+            <time datetime="2024-07">Jul 2024</time>
+            <span class="tag">Race</span>
+            <p>Completed my first long (Ironman) distance triathlon at <a href="https://www.challenge-roth.com/en/">Challenge Roth</a>, Germany.</p>
+          </li>
+          <li>
+            <time datetime="2024-06">Jun 2024</time>
+            <span class="tag tag--fern">PhD</span>
+            <p>Passed my preliminary PhD defence.</p>
+          </li>
+          <li>
+            <time datetime="2023-11">Nov 2023</time>
+            <span class="tag">Race</span>
+            <p>Ran the <a href="https://www.firenzemarathon.it/en/marathon/">Florence Marathon</a>.</p>
+          </li>
+          <li>
+            <time datetime="2023-11">Nov 2023</time>
+            <span class="tag tag--fern">Paper</span>
+            <p>Paper published online in <a href="https://doi.org/10.1016/j.apenergy.2023.122378">Applied Energy</a>: <em>Appropriate transmission grid representation for European resource adequacy assessments.</em></p>
+          </li>
+          <li>
+            <time datetime="2023-10">Oct 2023</time>
+            <span class="tag tag--fern">School</span>
+            <p>Attended the <a href="https://fsr.eui.eu/course/loyola-autumn-research-school-lars/">Loyola Autumn Research School</a> in Florence, organised by the <a href="https://fsr.eui.eu">Florence School of Regulation</a>.</p>
+          </li>
+          <li>
+            <time datetime="2023-09">Sep 2023</time>
+            <span class="tag">Race</span>
+            <p>Ran the <a href="https://www.bmw-berlin-marathon.com/en/">Berlin Marathon</a>.</p>
+          </li>
+          <li>
+            <time datetime="2023-06">Jun 2023</time>
+            <span class="tag tag--fern">Talk</span>
+            <p>Presented work on the marginal value of transmission expansion at the <a href="https://www.lut.fi/en/eem23">European Energy Market Conference</a> in Lappeenranta, Finland.</p>
+          </li>
+          <li>
+            <time datetime="2023-03">Mar 2023</time>
+            <span class="tag tag--fern">Talk</span>
+            <p>Presented work on dynamic rating of HVDC interconnectors at the <a href="https://acdc.theiet.org">ACDC Europe Conference</a> in Glasgow, UK.</p>
+          </li>
+          <li>
+            <time datetime="2023-01">Jan 2023</time>
+            <span class="tag tag--fern">School</span>
+            <p>Attended the <a href="https://cnls.lanl.gov/External/">Grid Science Winter School</a> in Santa Fe, NM, organised by Los Alamos National Laboratory.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block" id="works">
+        <div class="block-head">
+          <p class="kicker">Selected papers</p>
+          <h2>Works</h2>
+          <a class="block-more" href="https://scholar.google.com/citations?user=8o80RG0AAAAJ">Full list on Google Scholar →</a>
+        </div>
+        <ul class="works">
+          <li>
+            <a class="card" href="https://doi.org/10.1016/j.apenergy.2025.125810">
+              <span class="kicker">Journal · 2025</span>
+              <h3>Sharing the Shortfall: Algorithmic Solutions for Fair Demand Curtailment in Zonal Power Markets</h3>
+              <span class="venue">Applied Energy</span>
+              <span class="meta">with Dirk Van Hertem</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="https://doi.org/10.1016/j.apenergy.2023.122378">
+              <span class="kicker">Journal · 2024</span>
+              <h3>Appropriate Transmission Grid Representation for European Resource Adequacy Assessments</h3>
+              <span class="venue">Applied Energy</span>
+              <span class="meta">with Dirk Van Hertem</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="https://doi.org/10.1109/EEM58374.2023.10161808">
+              <span class="kicker">Conference · 2023</span>
+              <h3>Marginal Value of Transmission Network Expansion for Resource Adequacy</h3>
+              <span class="venue">19th International Conference on the European Energy Market (EEM), Lappeenranta</span>
+              <span class="meta">with Dirk Van Hertem</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="https://doi.org/10.1049/icp.2023.1337">
+              <span class="kicker">Conference · 2023</span>
+              <h3>Dynamic Rating of HVDC Interconnectors</h3>
+              <span class="venue">19th International Conference on AC and DC Power Transmission (ACDC), Glasgow</span>
+              <span class="meta">with Geraint Chaffey, Abhimanyu Kaushal, Dirk Van Hertem</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="https://doi.org/10.1109/EEM54602.2022.9921137">
+              <span class="kicker">Conference · 2022</span>
+              <h3>Model-based Approaches to Demand Curtailment Allocation</h3>
+              <span class="venue">18th International Conference on the European Energy Market (EEM), Ljubljana</span>
+              <span class="meta">with Dirk Van Hertem</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="https://doi.org/10.1109/PowerTech46648.2021.9494937">
+              <span class="kicker">Conference · 2021</span>
+              <h3>The Impact of Cross-Border Transmission Constraints on Resource Adequacy Assessment</h3>
+              <span class="venue">IEEE PowerTech, Madrid</span>
+              <span class="meta">with Dirk Van Hertem</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="experience">
+        <div class="block-head">
+          <p class="kicker">2014 – now</p>
+          <h2>Experience</h2>
+        </div>
+        <ol class="jobs">
+          <li>
+            <div class="job-when">
+              <span class="period period--now">Oct 2024 – now</span>
+              <span>Brussels, BE</span>
+            </div>
+            <div class="job-what">
+              <h3><a href="https://www.coreso.eu/">Coreso</a></h3>
+              <p class="role">Senior Service Engineer</p>
+              <p class="desc">Developing coordination services for European Transmission System Operators.</p>
+            </div>
+          </li>
+          <li>
+            <div class="job-when">
+              <span class="period">Sep 2019 – Sep 2024</span>
+              <span>Leuven, BE</span>
+            </div>
+            <div class="job-what">
+              <h3><a href="https://www.esat.kuleuven.be/electa">KU Leuven &amp; EnergyVille</a></h3>
+              <p class="role">Researcher</p>
+              <p class="desc">Researched transmission grids and resource adequacy at the ELECTA group and EnergyVille. Completed PhD with thesis <a href="https://www.kuleuven.be/doctoraatsverdediging/fiches/3E19/3E190953.htm"><em>The Role of Transmission Networks in Resource Adequacy: A Cross-Border Perspective</em></a>.</p>
+            </div>
+          </li>
+          <li>
+            <div class="job-when">
+              <span class="period">Jul 2018 – Aug 2019</span>
+              <span>Brussels, BE</span>
+            </div>
+            <div class="job-what">
+              <h3><a href="https://www.entsoe.eu/">ENTSO-E</a></h3>
+              <p class="role">Application Lead, Digital Section</p>
+              <p class="desc">Coordinated development and operation of shared big data platforms for European power system market and statistical data.</p>
+            </div>
+          </li>
+          <li>
+            <div class="job-when">
+              <span class="period">Nov 2014 – Jul 2018</span>
+              <span>Bucharest, RO &amp; Redmond, WA</span>
+            </div>
+            <div class="job-what">
+              <h3><a href="https://www.gevernova.com/software">GE Digital Energy</a></h3>
+              <p class="role">Subject Matter Expert</p>
+              <p class="desc">Developed data-intensive digital solutions for 20+ power system operators across 5 continents. Contributed to GE’s Advanced Energy Management System platform.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <span class="signature"><i class="tab" aria-hidden="true"></i>Tamás Borbáth, PhD</span>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="mailto:me@tamas-borbath.eu">me@tamas-borbath.eu</a>
         <a href="https://www.linkedin.com/in/tamas-borbath/">LinkedIn</a>
         <a href="https://scholar.google.com/citations?user=8o80RG0AAAAJ">Google Scholar</a>
         <a href="https://github.com/tamas-borbath">GitHub</a>
-      </div>
-    </section>
-
-    <section id="updates">
-      <h2>Updates</h2>
-      <ul class="updates-list">
-        <li>
-          <span class="date">Jul 2025</span>
-          <span class="text">📰 Paper published in <a href="https://doi.org/10.1016/j.apenergy.2025.125810">Applied Energy</a>: <em>Sharing the Shortfall: Algorithmic Solutions for Fair Demand Curtailment in Zonal Power Markets.</em></span>
-        </li>
-        <li>
-          <span class="date">Jun 2025</span>
-          <span class="text">🏔️ Completed my first 50 km ultra at the <a href="https://thearctictriple.no/lofoten-ultratrail">Lofoten Ultra-Trail</a>, part of the <a href="https://thearctictriple.no/">Arctic Triple</a>, Norway.</span>
-        </li>
-        <li>
-          <span class="date">Oct 2024</span>
-          <span class="text">💼 Began a new role in service development at <a href="https://www.coreso.eu/">Coreso</a>.</span>
-        </li>
-        <li>
-          <span class="date">Sep 2024</span>
-          <span class="text">🎓 Successfully defended my PhD in a public defense ceremony. <em>Dr. Borbáth.</em></span>
-        </li>
-        <li>
-          <span class="date">Jul 2024</span>
-          <span class="text">🏊‍♂️ Completed my first long (Ironman) distance triathlon at <a href="https://www.challenge-roth.com/en/">Challenge Roth</a>, Germany.</span>
-        </li>
-        <li>
-          <span class="date">Jun 2024</span>
-          <span class="text">🎓 Passed my preliminary PhD defense.</span>
-        </li>
-        <li>
-          <span class="date">Nov 2023</span>
-          <span class="text">🏃‍♂️ Ran the <a href="https://www.firenzemarathon.it/en/marathon/">Florence Marathon</a>.</span>
-        </li>
-        <li>
-          <span class="date">Nov 2023</span>
-          <span class="text">📰 Paper published online in <a href="https://doi.org/10.1016/j.apenergy.2023.122378">Applied Energy</a>: <em>Appropriate transmission grid representation for European resource adequacy assessments.</em></span>
-        </li>
-        <li>
-          <span class="date">Oct 2023</span>
-          <span class="text">🍂 Attended the <a href="https://fsr.eui.eu/course/loyola-autumn-research-school-lars/">Loyola Autumn Research School</a> in Florence, organized by the <a href="https://fsr.eui.eu">Florence School of Regulation</a>.</span>
-        </li>
-        <li>
-          <span class="date">Sep 2023</span>
-          <span class="text">🏃‍♂️ Ran the <a href="https://www.bmw-berlin-marathon.com/en/">Berlin Marathon</a>.</span>
-        </li>
-        <li>
-          <span class="date">Jun 2023</span>
-          <span class="text">🔋 Presented work on marginal value of transmission expansion at the <a href="https://www.lut.fi/en/eem23">European Energy Market Conference</a> in Lappeenranta, Finland.</span>
-        </li>
-        <li>
-          <span class="date">Mar 2023</span>
-          <span class="text">🌍 Presented work on dynamic rating of HVDC interconnectors at the <a href="https://acdc.theiet.org">ACDC Europe Conference</a> in Glasgow, UK.</span>
-        </li>
-        <li>
-          <span class="date">Jan 2023</span>
-          <span class="text">🔬 Attended the <a href="https://cnls.lanl.gov/External/">Grid Science Winter School</a> in Santa Fe, NM, organized by Los Alamos National Laboratory.</span>
-        </li>
-      </ul>
-    </section>
-
-    <section id="works">
-      <h2>Works</h2>
-      <ul class="works-list">
-        <li>
-          <div class="work-main">
-            <a href="https://doi.org/10.1016/j.apenergy.2025.125810" class="work-title">Sharing the Shortfall: Algorithmic Solutions for Fair Demand Curtailment in Zonal Power Markets</a>
-          </div>
-          <div class="work-meta">
-            <span class="venue">Applied Energy</span>
-            <span class="year">2025</span>
-          </div>
-          <p class="work-authors">with Dirk Van Hertem</p>
-        </li>
-        <li>
-          <div class="work-main">
-            <a href="https://doi.org/10.1016/j.apenergy.2023.122378" class="work-title">Appropriate Transmission Grid Representation for European Resource Adequacy Assessments</a>
-          </div>
-          <div class="work-meta">
-            <span class="venue">Applied Energy</span>
-            <span class="year">2024</span>
-          </div>
-          <p class="work-authors">with Dirk Van Hertem</p>
-        </li>
-        <li>
-          <div class="work-main">
-            <a href="https://doi.org/10.1109/EEM58374.2023.10161808" class="work-title">Marginal Value of Transmission Network Expansion for Resource Adequacy</a>
-          </div>
-          <div class="work-meta">
-            <span class="venue">19th International Conference on the European Energy Market (EEM), Lappeenranta</span>
-            <span class="year">2023</span>
-          </div>
-          <p class="work-authors">with Dirk Van Hertem</p>
-        </li>
-        <li>
-          <div class="work-main">
-            <a href="https://doi.org/10.1049/icp.2023.1337" class="work-title">Dynamic Rating of HVDC Interconnectors</a>
-          </div>
-          <div class="work-meta">
-            <span class="venue">19th International Conference on AC and DC Power Transmission (ACDC), Glasgow</span>
-            <span class="year">2023</span>
-          </div>
-          <p class="work-authors">with Geraint Chaffey, Abhimanyu Kaushal, Dirk Van Hertem</p>
-        </li>
-        <li>
-          <div class="work-main">
-            <a href="https://doi.org/10.1109/EEM54602.2022.9921137" class="work-title">Model-based Approaches to Demand Curtailment Allocation</a>
-          </div>
-          <div class="work-meta">
-            <span class="venue">18th International Conference on the European Energy Market (EEM), Ljubljana</span>
-            <span class="year">2022</span>
-          </div>
-          <p class="work-authors">with Dirk Van Hertem</p>
-        </li>
-        <li>
-          <div class="work-main">
-            <a href="https://doi.org/10.1109/PowerTech46648.2021.9494937" class="work-title">The Impact of Cross-Border Transmission Constraints on Resource Adequacy Assessment</a>
-          </div>
-          <div class="work-meta">
-            <span class="venue">IEEE PowerTech, Madrid</span>
-            <span class="year">2021</span>
-          </div>
-          <p class="work-authors">with Dirk Van Hertem</p>
-        </li>
-      </ul>
-      <p class="works-more"><a href="https://scholar.google.com/citations?user=8o80RG0AAAAJ">Full list on Google Scholar →</a></p>
-    </section>
-
-    <section id="experience">
-      <h2>Experience</h2>
-      <ul class="experience-list">
-        <li>
-          <div class="exp-main">
-            <a href="https://www.coreso.eu/" class="org">Coreso</a>
-            <span class="role">Senior Service Engineer</span>
-          </div>
-          <div class="exp-meta">
-            <span class="period">Oct 2024 – now</span>
-            <span class="location">Brussels, BE</span>
-          </div>
-          <p class="desc">Developing coordination services for European Transmission System Operators.</p>
-        </li>
-        <li>
-          <div class="exp-main">
-            <a href="https://www.esat.kuleuven.be/electa" class="org">KU Leuven &amp; EnergyVille</a>
-            <span class="role">Researcher</span>
-          </div>
-          <div class="exp-meta">
-            <span class="period">Sep 2019 – Sep 2024</span>
-            <span class="location">Leuven, BE</span>
-          </div>
-          <p class="desc">Researched transmission grids and resource adequacy at the ELECTA group and EnergyVille. Completed PhD with thesis <a href="https://www.kuleuven.be/doctoraatsverdediging/fiches/3E19/3E190953.htm"><em>The Role of Transmission Networks in Resource Adequacy: A Cross-Border Perspective</em></a>.</p>
-        </li>
-        <li>
-          <div class="exp-main">
-            <a href="https://www.entsoe.eu/" class="org">ENTSO-E</a>
-            <span class="role">Application Lead, Digital Section</span>
-          </div>
-          <div class="exp-meta">
-            <span class="period">Jul 2018 – Aug 2019</span>
-            <span class="location">Brussels, BE</span>
-          </div>
-          <p class="desc">Coordinated development and operation of shared big data platforms for European power system market and statistical data.</p>
-        </li>
-        <li>
-          <div class="exp-main">
-            <a href="https://www.ge.com/digital/applications/transmission/" class="org">GE Digital Energy</a>
-            <span class="role">Subject Matter Expert</span>
-          </div>
-          <div class="exp-meta">
-            <span class="period">Nov 2014 – Jul 2018</span>
-            <span class="location">Bucharest, RO &amp; Redmond, WA</span>
-          </div>
-          <p class="desc">Developed data-intensive digital solutions for 20+ power system operators across 5 continents. Contributed to GE's Advanced Energy Management System platform.</p>
-        </li>
-      </ul>
-    </section>
-
-    <footer>
-      <p>Tamás Borbáth · <a href="mailto:me@tamas-borbath.eu">me@tamas-borbath.eu</a></p>
+        <a href="cv/tamas-borbath-cv.pdf" type="application/pdf">CV</a>
+      </nav>
+      <p class="disclaimer">Views are my own and do not reflect the views of any of my present or past employers.</p>
     </footer>
 
   </div>
+
   <script>
-    const root = document.documentElement;
-    const btn = document.getElementById('theme-toggle');
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
 
-    function isDark() {
-      const theme = root.getAttribute('data-theme');
-      if (theme) return theme === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
+      function isDark() {
+        return root.getAttribute('data-theme') === 'dark';
+      }
 
-    function updateButton() {
-      btn.textContent = isDark() ? '☀' : '☾';
-    }
+      function apply(dark) {
+        if (dark) root.setAttribute('data-theme', 'dark');
+        else root.removeAttribute('data-theme');
+        btn.textContent = dark ? 'Light' : 'Dark';
+        btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
 
-    updateButton();
+      apply(isDark());
 
-    btn.addEventListener('click', () => {
-      const next = isDark() ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      updateButton();
-    });
+      btn.addEventListener('click', function () {
+        var next = !isDark();
+        localStorage.setItem('theme', next ? 'dark' : 'light');
+        apply(next);
+      });
+
+      media.addEventListener('change', function (e) {
+        if (!localStorage.getItem('theme')) apply(e.matches);
+      });
+    })();
   </script>
 </body>
 </html>

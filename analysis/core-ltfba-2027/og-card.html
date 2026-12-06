@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Social card · Core yearly 2027</title>
+<!-- Source of og.png (1200 × 630), the LinkedIn / social preview image. Re-render with chrome-headless-shell
+     (new-mode "chrome --headless" crops the viewport):
+     chrome-headless-shell --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot=og.png "file://$PWD/og-card.html" -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--fern-600:#2D6A4F;--paper:#F4F0E5;--rule:#DCD5C5;--ink:#1A2326;--ink-2:#56615F;--accent:#2D6A4F;--seq-2:#B8D8BE;--seq-4:#2F8378;--seq-5:#164A54;
+--font-display:"Source Serif 4",Georgia,serif;--font-text:"IBM Plex Sans",Arial,sans-serif;--font-mono:"IBM Plex Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--font-text);-webkit-font-smoothing:antialiased}
+.card{width:1200px;height:630px;display:flex;flex-direction:column}
+.band{height:10px;background:var(--fern-600);flex:none}
+.body{flex:1;display:grid;grid-template-columns:500px minmax(0,1fr);gap:28px;padding:40px 56px 0}
+.kick{font:500 16px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+h1{font:600 40px/1.1 var(--font-display);margin:0;text-wrap:balance}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.stat{border-top:3px solid var(--accent);padding-top:10px}
+.stat+.stat{border-top:1px solid var(--rule);padding-top:12px}
+.stat b{display:block;font:600 40px/1 var(--font-display);color:var(--accent)}
+.stat span{display:block;font-size:16px;line-height:1.35;color:var(--ink-2);margin-top:8px}
+.map{position:relative}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:600 15px var(--font-text);fill:var(--paper)}
+.foot{flex:none;display:flex;justify-content:space-between;align-items:center;margin:0 56px;padding:14px 0 22px;border-top:1px solid var(--rule);font-size:17px;color:var(--ink-2)}
+.me{display:flex;gap:12px;align-items:center;font-weight:600;color:var(--ink)}
+.me i{width:30px;height:10px;background:var(--accent);display:block}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="band"></div>
+<div class="body">
+<div>
+<div class="kick">Analysis · Core yearly 2027</div>
+<h1>Core’s first flow-based yearly auction sold the same capacity, more flexibly, and still a little cheap</h1>
+<div class="stats">
+<div class="stat"><b>17.7 GW</b><span>sold, 1.1% below the 2025 reference</span></div>
+<div class="stat"><b>3 of 19</b><span>borders where the favoured right cleared below futures</span></div>
+</div>
+</div>
+<div class="map"><svg id="m"></svg></div>
+</div>
+<div class="foot"><span>tamas-borbath.eu/analysis</span><span class="me"><i></i>Tamás Borbáth, PhD</span></div>
+</div>
+<script>
+/* Same data and drawing as the map in index.html (lane width = MW sold, shade = price) */
+const D=[["AT-CZ",281,3.5],["AT-DE",921,3.44],["AT-HU",307,11.67],["AT-SI",244,5.67],["BE-DE",260,7.41],["BE-FR",264,2.01],["BE-NL",453,5.11],["CZ-AT",117,8.26],["CZ-DE",595,2.31],["CZ-PL",393,4.73],["CZ-SK",495,8.51],["DE-AT",1015,14.9],["DE-BE",260,5.5],["DE-CZ",325,9.01],["DE-FR",557,3.81],["DE-NL",849,3.75],["DE-PL",170,8.81],["FR-BE",1570,22.75],["FR-DE",1029,26.96],["HR-HU",245,5.79],["HR-SI",577,1.37],["HU-AT",320,3.55],["HU-HR",387,1.73],["HU-RO",359,2.41],["HU-SI",171,2.61],["HU-SK",749,1.53],["NL-BE",514,3.76],["NL-DE",791,4.81],["PL-CZ",179,12.36],["PL-DE",226,9.74],["PL-SK",309,18.13],["RO-HU",347,10.36],["SI-AT",288,2.51],["SI-HR",592,2.27],["SI-HU",152,7.58],["SK-CZ",382,2.31],["SK-HU",743,8.21],["SK-PL",306,4.3]].map(([b,mw,p])=>({b,mw,p}));
+const BY=Object.fromEntries(D.map(d=>[d.b,d]));
+const pcol=p=>{const t=Math.min(1,p/27);return t<.5?`color-mix(in oklab,var(--seq-4) ${Math.round(t*200)}%,var(--seq-2))`:`color-mix(in oklab,var(--seq-5) ${Math.round((t-.5)*200)}%,var(--seq-4))`};
+const P={FR:[.08,.66],BE:[.2,.36],NL:[.3,.08],DE:[.44,.38],PL:[.8,.18],CZ:[.62,.47],AT:[.56,.74],SK:[.8,.55],HU:[.8,.8],SI:[.5,.95],HR:[.68,.98],RO:[.98,.84]};
+const BORD=[...new Set(D.map(d=>d.b.split("-").sort().join("-")))];
+const mS=document.getElementById("m");
+const draw=()=>{const W=mS.clientWidth,H=mS.clientHeight,pad=22,sc=Math.min(W,H)/440,R=19;
+ const xy=z=>[pad+P[z][0]*(W-2*pad),pad*.9+P[z][1]*(H-2*pad)];
+ let s="";
+ for(const bd of BORD){const [A,B]=bd.split("-");for(const [o,i] of [[A,B],[B,A]]){const d=BY[o+"-"+i];const [x1,y1]=xy(o),[x2,y2]=xy(i);const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux;
+  const w=Math.max(2.5,17*sc*d.mw/1570),off=w/2+1.5;
+  const ax=x1+ux*(R+3)+nx*off,ay=y1+uy*(R+3)+ny*off,bx=x2-ux*(R+3)+nx*off,by=y2-uy*(R+3)+ny*off;
+  const mx=x1+ux*L*.62+nx*off,my=y1+uy*L*.62+ny*off,a=Math.max(5,w*.7);
+  s+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" style="stroke:${pcol(d.p)}" stroke-width="${w}"/><path d="M${mx+ux*a} ${my+uy*a}L${mx-ux*a*.6+nx*a} ${my-uy*a*.6+ny*a}L${mx-ux*a*.6-nx*a} ${my-uy*a*.6-ny*a}Z" style="fill:var(--ink)" opacity=".55"/>`}}
+ for(const z in P){const [x,y]=xy(z);s+=`<circle cx="${x}" cy="${y}" r="${R}" style="fill:var(--ink)"/><text x="${x}" y="${y+5.5}" text-anchor="middle">${z}</text>`}
+ mS.innerHTML=s};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(draw);
+</script>
+</body>
+</html>

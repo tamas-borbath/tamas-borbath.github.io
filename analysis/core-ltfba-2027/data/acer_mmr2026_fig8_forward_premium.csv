@@ -1,0 +1,12 @@
+border,acer_2021_2026_avg_premium_pct,n_observations,core_border,in_2027_chart,note
+CZ-DE,8.5,67,yes,yes,
+BE-DE,7.1,26,yes,no,2027 futures gap below EUR 1/MWh
+HU-SK,7.0,12,yes,yes,
+BE-FR,-1.1,25,yes,yes,
+AT-HU,-1.4,35,yes,yes,
+BE-NL,-1.6,22,yes,no,2027 futures gap below EUR 1/MWh
+DE-NL,-7.0,45,yes,no,2027 futures gap below EUR 1/MWh
+DE-FR,-8.3,67,yes,yes,
+AT-DE,-9.5,49,yes,yes,
+ES-FR,-16.4,60,no,no,not a Core border
+AT-CZ,-25.1,22,yes,yes,
